@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج | DH Phone</title>
+    
+    <!-- Tailwind CSS CDN - Development only -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {}
+            }
+        }
+        
+        // Test dark mode configuration
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="hamburger-menu.css">
+    
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P2PWNTT3');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1118651196841746');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1118651196841746&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Custom CSS -->
+    <style>
+        /* Product image gallery */
+        .product-gallery {
+            position: relative;
+        }
+        
+        .main-image {
+            transition: opacity 0.2s ease;
+        }
+        
+        .thumbnail {
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+        
+        .thumbnail:hover {
+            border-color: #3b82f6;
+        }
+        
+        .thumbnail.active {
+            border-color: #3b82f6;
+        }
+        
+        /* Loading indicator */
+        .loading-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .loading-indicator .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e5e7eb;
+            border-top: 2px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Fade in animation */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Tab styles */
+        .tab-btn.active {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+        
+        .tab-content {
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Language dropdown */
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            min-width: 150px;
+            margin-top: 8px;
+        }
+        
+        /* Dark mode support for language dropdown */
+        .dark .language-dropdown {
+            background: #1f2937;
+            border-color: #374151;
+        }
+        
+        /* Tab styling */
+        .tab-btn.active {
+            border-bottom-color: #3b82f6 !important;
+            color: #2563eb !important;
+        }
+        
+        .dark .tab-btn.active {
+            color: #60a5fa !important;
+        }
+        
+        .tab-content {
+            display: block;
+        }
+        
+        .tab-content.hidden {
+            display: none;
+        }
+        
+        /* Hide status messages */
+        #shopify-status, #algeria-status {
+            display: none !important;
+        }
+        
+        /* Mobile hamburger menu */
+        .hamburger-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .hamburger-menu.open {
+            right: 0;
+        }
+        
+        .hamburger-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .hamburger-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Language toggle */
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1001;
+        }
+        
+        .language-dropdown.active {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .language-option:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .hamburger-menu {
+                width: 85vw;
+                max-width: 320px;
+            }
+        }
+        
+        /* Hide scrollbar for mobile */
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Mobile-specific improvements */
+        @media (max-width: 640px) {
+            /* Better touch targets */
+            button, a {
+                min-height: 44px;
+                min-width: 44px;
+            }
+            
+            /* Improved spacing */
+            .product-container {
+                gap: 16px;
+            }
+            
+            /* Better text readability */
+            .text-sm {
+                font-size: 14px;
+                line-height: 20px;
+            }
+            
+            /* Better modal on mobile */
+            .modal-content {
+                margin: 16px;
+                border-radius: 16px;
+                padding: 16px;
+            }
+            
+            /* Better form inputs on mobile */
+            input, select, textarea {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+        }
+        
+        /* Product card link styling */
+        .product-card {
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .product-card:hover .text-blue-600 {
+            color: #1d4ed8 !important;
+        }
+        
+        .dark .product-card:hover .text-blue-400 {
+            color: #60a5fa !important;
+        }
+        
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            /* Larger touch targets */
+            .tab-btn {
+                padding: 12px 16px;
+            }
+            
+            /* Better hover states for touch */
+            .product-card:hover {
+                transform: none;
+            }
+            
+            .product-card:active {
+                transform: scale(0.98);
+            }
+        }
+        
+        /* Delivery pricing animations */
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        /* Delivery pricing card hover effects */
+        #delivery-pricing-card {
+            transition: all 0.3s ease;
+        }
+        
+        #delivery-pricing-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+        }
+        
+        /* Mobile responsive improvements for delivery pricing */
+        @media (max-width: 640px) {
+            #delivery-pricing-card {
+                padding: 12px;
+            }
+            
+            #delivery-details {
+                font-size: 14px;
+            }
+            
+            #delivery-price {
+                font-size: 18px;
+            }
+        }
+    </style>
+    
+    <!-- Firebase Configuration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, serverTimestamp, getDocs, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKB4phQCo436MX5wTX_HEoMbh1Y6JkrJY",
+            authDomain: "testing-filed.firebaseapp.com",
+            projectId: "testing-filed",
+            storageBucket: "testing-filed.firebasestorage.app",
+            messagingSenderId: "241462417456",
+            appId: "1:241462417456:web:6089931c1c75131c4535f5",
+            measurementId: "G-H27L480MKE"
+        };
+
+        let app, db;
+        
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            
+            // Make Firebase services available globally
+            window.db = db;
+            window.collection = collection;
+            window.doc = doc;
+            window.getDoc = getDoc;
+            window.setDoc = setDoc;
+            window.addDoc = addDoc;
+            window.serverTimestamp = serverTimestamp;
+            window.getDocs = getDocs;
+            window.deleteDoc = deleteDoc;
+            window.query = query;
+            window.where = where;
+            
+            console.log('Firebase initialized successfully');
+            
+        } catch (error) {
+            console.error('Error initializing Firebase:', error);
+        }
+    </script>
+    
+    <!-- Firebase Products Service -->
+    <script src="firebase-products.js"></script>
+    
+    <!-- Config -->
+    <script src="config.js"></script>
+    <script src="wilaya-data.js"></script>
+    <script src="delivery-pricing.js"></script>
+    
+    <!-- JavaScript -->
+    <script>
+        // Firebase is now initialized in the module script above
+        // Shopify configuration removed - now using Firebase
+
+        // Global variables (currentProduct and relatedProducts are declared in product-in.js)
+        let currentImageIndex = 0;
+
+        // Initialize page components
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Initialize other components in parallel
+            Promise.all([
+                // Initialize dark mode
+                Promise.resolve(initializeDarkMode()),
+                
+                // Check wilaya data
+                Promise.resolve().then(() => {
+                    if (window.wilayaData) {
+                        verifyWilayaData(); // Verify data integrity
+                        testOumElBouaghi(); // Test Oum El Bouaghi specifically
+                        
+                        // Test delivery pricing for all wilayas
+                        if (typeof testAllWilayaDeliveryPricing === 'function') {
+                            testAllWilayaDeliveryPricing();
+                        }
+                    } else {
+                        console.error('❌ Wilaya data not found');
+                    }
+                })
+            ]).then(() => {
+                console.log('✅ All components initialized successfully');
+            }).catch(error => {
+                console.error('❌ Error during initialization:', error);
+            });
+            
+            // Order form submission
+            const orderForm = document.getElementById('order-form');
+            if (orderForm) {
+                orderForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    // Get delivery pricing information
+                    const deliveryInfo = getDeliveryPrice(formData.get('wilaya'));
+                    const deliveryPrice = deliveryInfo.isAvailable ? formatDeliveryPrice(deliveryInfo.price) : 'غير متوفر';
+                    
+                    const orderData = {
+                        firstName: formData.get('firstName'),
+                        lastName: formData.get('lastName'),
+                        phone: formData.get('phone'),
+                        wilaya: formData.get('wilaya'),
+                        daira: formData.get('daira'),
+                        deliveryPrice: deliveryPrice,
+                        deliveryAvailable: deliveryInfo.isAvailable
+                    };
+
+                    // Send to Telegram
+                    try {
+                        const telegramBotToken = '7933495075:AAH2tvwxLUsSXtM4UzkSgSq4cb65k6qhSEI';
+                        const chatId = '-1002894581286';
+                        
+                        const deliveryStatus = orderData.deliveryAvailable ? '✅ Available' : '❌ Not Available';
+                        
+                        // Get product information
+                        let productInfo = '';
+                        if (currentProduct) {
+                            const productPrice = currentProduct.price ? `${currentProduct.price} DZD` : 'Price not available';
+                            const productType = currentProduct.productType || 'Phone';
+                            productInfo = `📱 *Product:* ${currentProduct.title}\n🏷️ *Type:* ${productType}\n💰 *Price:* ${productPrice}\n`;
+                        }
+                        
+                        const message = `🛍️ *NEW ORDER*\n\n${productInfo}👤 *Customer:* ${orderData.firstName} ${orderData.lastName}\n📱 *Phone:* ${orderData.phone}\n📍 *Location:* ${orderData.wilaya}, ${orderData.daira}\n🚚 *Delivery:* ${deliveryStatus}\n💰 *Delivery Fee:* ${orderData.deliveryPrice}\n\n⏰ *Time:* ${new Date().toLocaleString('en-US', { timeZone: 'Africa/Algiers' })}`;
+                        
+                        // Add warning if no product info
+                        if (!currentProduct) {
+                            console.warn('⚠️ No product information available for Telegram message');
+                        }
+                        
+                        const response = await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                chat_id: chatId,
+                                text: message,
+                                parse_mode: 'Markdown'
+                            })
+                        });
+
+                        if (response.ok) {
+                            // Show success message
+                            const successMessage = document.getElementById('success-message');
+                            if (successMessage) {
+                                successMessage.textContent = 'تم إرسال الطلب بنجاح! سنتواصل معك قريباً.';
+                                successMessage.classList.remove('hidden');
+                                setTimeout(() => {
+                                    successMessage.classList.add('hidden');
+                                }, 5000);
+                            }
+                            
+                            // Close modal
+                            const modal = document.getElementById('order-modal');
+                            if (modal) {
+                                modal.classList.add('hidden');
+                            }
+                            
+                            // Reset form
+                            orderForm.reset();
+                            
+                        } else {
+                            throw new Error('Failed to send message to Telegram');
+                        }
+                        
+                } catch (error) {
+                        console.error('❌ Error sending order to Telegram:', error);
+                        
+                        // Show error message
+                        const errorMessage = document.getElementById('error-message');
+                        if (errorMessage) {
+                            errorMessage.textContent = 'حدث خطأ في إرسال الطلب. يرجى المحاولة مرة أخرى.';
+                            errorMessage.classList.remove('hidden');
+                setTimeout(() => {
+                                errorMessage.classList.add('hidden');
+                            }, 5000);
+                        }
+                    }
+                });
+            }
+            
+            // Language toggle functionality
+            const languageToggle = document.getElementById('language-toggle');
+            const languageDropdown = document.getElementById('language-dropdown');
+            const languageOptions = document.querySelectorAll('.language-option');
+            
+            if (languageToggle && languageDropdown) {
+                languageToggle.addEventListener('click', () => {
+                    languageDropdown.classList.toggle('active');
+                });
+                
+                languageOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        const lang = option.dataset.lang;
+                        const langText = option.textContent.split(' ')[1];
+                        languageToggle.querySelector('span').textContent = `🌐 ${langText}`;
+                        languageDropdown.classList.remove('active');
+                        localStorage.setItem('lang', lang);
+                    });
+                });
+                
+                // Load saved language
+                const savedLang = localStorage.getItem('lang');
+                if (savedLang) {
+                    const option = document.querySelector(`[data-lang="${savedLang}"]`);
+                    if (option) {
+                        const langText = option.textContent.split(' ')[1];
+                        languageToggle.querySelector('span').textContent = `🌐 ${langText}`;
+                    }
+                }
+                
+                // Close dropdowns when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!languageToggle.contains(e.target) && !languageDropdown.contains(e.target)) {
+                        languageDropdown.classList.remove('active');
+                    }
+                });
+            }
+
+            // Enhanced Order Form Functionality
+        function openOrderForm() {
+            const modal = document.getElementById('order-modal');
+            const modalContent = document.getElementById('modal-content');
+                
+                if (modal && modalContent) {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+                    
+
+            loadWilayas();
+                    
+                    // Track order button click
+                    
+                    if (window.FacebookPixel && window.FacebookPixel.trackOrderClick) {
+                        window.FacebookPixel.trackOrderClick();
+                    }
+                }
+            }
+
+            // Facebook Pixel Product Page Tracking
+            document.addEventListener('DOMContentLoaded', function() {
+                // Get product information from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const productHandle = urlParams.get('product');
+                
+                if (productHandle) {
+                    
+                    
+                    // Track product page view with Facebook Pixel
+                    if (window.FacebookPixel && window.FacebookPixel.trackProductView) {
+                        window.FacebookPixel.trackProductView(productHandle, 'Product', 0);
+                    }
+                }
+
+                // Track WhatsApp contact button clicks
+                const whatsappButtons = document.querySelectorAll('a[href*="whatsapp"]');
+                whatsappButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        
+                        if (window.FacebookPixel && window.FacebookPixel.trackWhatsAppClick) {
+                            window.FacebookPixel.trackWhatsAppClick();
+                        }
+                    });
+                });
+
+                // Track contact form submissions
+                const contactForms = document.querySelectorAll('form');
+                contactForms.forEach(form => {
+                    form.addEventListener('submit', function() {
+                        
+                        if (window.FacebookLoaded && window.FacebookPixel.trackContactForm) {
+                            window.FacebookPixel.trackContactForm();
+                        }
+                    });
+                });
+            });
+        });
+
+
+
+
+    </script>
+
+    <!-- E-commerce Tracking Functions -->
+    <script>
+        // Wait for Meta Pixel to be fully loaded
+        function waitForMetaPixel(callback) {
+            if (typeof fbq === 'function' && window._fbq && window._fbq.loaded) {
+                callback();
+            } else {
+                setTimeout(() => waitForMetaPixel(callback), 100);
+            }
+        }
+
+        // Global variables for tracking
+        window.fbPixelData = {
+            currency: 'DZD',
+            products: {},
+            cart: {
+                items: [],
+                total: 0
+            }
+        };
+
+        // Helper function to format price
+        function formatPrice(price) {
+            return parseFloat(price).toFixed(2);
+        }
+
+        // 1. ViewContent Event
+        function trackViewContent(productId, productName, price, currency = 'DZD') {
+            
+            
+            waitForMetaPixel(() => {
+                fbq('track', 'ViewContent', {
+                    content_ids: [productId],
+                    content_name: productName,
+                    value: formatPrice(price),
+                    currency: currency,
+                    content_type: 'product'
+                });
+                
+            });
+        }
+
+        // 2. AddToCart Event
+        function trackAddToCart(productId, productName, price, quantity = 1, currency = 'DZD') {
+            
+            
+            waitForMetaPixel(() => {
+                fbq('track', 'AddToCart', {
+                    content_ids: [productId],
+                    content_name: productName,
+                    value: formatPrice(price * quantity),
+                    currency: currency,
+                    content_type: 'product',
+                    contents: [{
+                        id: productId,
+                        quantity: quantity,
+                        price: formatPrice(price)
+                    }]
+                });
+                
+            });
+        }
+
+        // 3. InitiateCheckout Event
+        function trackInitiateCheckout(cartTotal, currency = 'DZD') {
+            
+            
+            waitForMetaPixel(() => {
+                fbq('track', 'InitiateCheckout', {
+                    value: formatPrice(cartTotal),
+                    currency: currency,
+                    content_type: 'product'
+                });
+                
+            });
+        }
+
+        // 4. Purchase Event
+        function trackPurchase(orderId, orderTotal, currency = 'DZD') {
+            
+            
+            waitForMetaPixel(() => {
+                fbq('track', 'Purchase', {
+                    value: formatPrice(orderTotal),
+                    currency: currency,
+                    content_type: 'product',
+                    order_id: orderId
+                });
+                
+            });
+        }
+
+        // Export functions for use
+        window.FacebookPixel = {
+            trackViewContent,
+            trackAddToCart,
+            trackInitiateCheckout,
+            trackPurchase
+        };
+
+        // Initialize when Meta Pixel is ready
+        waitForMetaPixel(() => {
+            
+        });
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-200">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P2PWNTT3"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <!-- Left Logo -->
+                <div class="flex items-center space-x-2">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <span class="text-lg sm:text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Phone</span>
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
+                            <span class="text-white font-bold text-sm sm:text-base">DH</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Right Navigation -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden md:flex items-center space-x-6">
+                        <a href="index.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">الرئيسية</a>
+                        <a href="porduct.html" class="text-blue-600 dark:text-blue-400 font-semibold px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/20">المنتجات</a>
+                        <a href="Contact.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">اتصل بنا</a>
+                    </nav>
+                    
+                    <!-- Dark Mode Toggle -->
+                    <button id="dark-mode-toggle" class="p-1.5 sm:p-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <i class="fas fa-moon dark:hidden text-sm sm:text-base"></i>
+                        <i class="fas fa-sun hidden dark:block text-sm sm:text-base"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="hamburger-btn" class="md:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-600 text-white flex items-center justify-center">
+                        <i class="fas fa-bars text-sm sm:text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="hamburger-overlay" class="hamburger-overlay"></div>
+    <div id="hamburger-menu" class="hamburger-menu">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-white text-xl font-bold">DH Phone</h3>
+                <button id="close-menu" class="text-white text-2xl">&times;</button>
+            </div>
+            
+            <nav class="mb-8">
+                <a href="index.html" class="block text-white py-3 border-b border-white/20">🏠 الرئيسية</a>
+                <a href="porduct.html" class="block text-white py-3 border-b border-white/20">📱 المنتجات</a>
+                <a href="Contact.html" class="block text-white py-3">📞 اتصل بنا</a>
+            </nav>
+            
+
+        </div>
+    </div>
+
+
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-4 sm:py-8 lg:py-16">
+
+        
+        <!-- Product Container -->
+        <div id="product-container" class="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-16">
+            <!-- Product Gallery -->
+            <div class="product-gallery">
+                <div class="main-image-container mb-3 sm:mb-4 lg:mb-6">
+                    <div class="relative group">
+                        <img id="main-image" src="" alt="Product Image" class="w-full h-64 sm:h-80 lg:h-96 xl:h-[500px] object-cover rounded-xl sm:rounded-2xl shadow-lg skeleton transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl sm:rounded-2xl"></div>
+                    </div>
+                </div>
+                <div id="thumbnails" class="thumbnails flex space-x-2 sm:space-x-3 overflow-x-auto pb-2 scrollbar-hide">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 skeleton rounded-lg sm:rounded-xl flex-shrink-0"></div>
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 skeleton rounded-lg sm:rounded-xl flex-shrink-0"></div>
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 skeleton rounded-lg sm:rounded-xl flex-shrink-0"></div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 shadow-lg border border-gray-100 dark:border-gray-700">
+                    <h1 id="product-title" class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4 skeleton bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">iPhone 15 Pro</h1>
+                    
+                    <!-- Price, Rating, and Stock Section -->
+                    <div class="flex flex-col space-y-3 mb-4 sm:mb-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
+                            <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+                                <div class="flex items-center bg-yellow-50 dark:bg-yellow-900/20 px-2 sm:px-3 py-1 rounded-full">
+                                    <div class="flex text-yellow-400 mr-2">
+                                        <i class="fas fa-star text-xs sm:text-sm"></i>
+                                        <i class="fas fa-star text-xs sm:text-sm"></i>
+                                        <i class="fas fa-star text-xs sm:text-sm"></i>
+                                        <i class="fas fa-star text-xs sm:text-sm"></i>
+                                        <i class="fas fa-star text-xs sm:text-sm"></i>
+                                    </div>
+                                    <span class="text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 skeleton">4.8 (124 reviews)</span>
+                                </div>
+                                
+                                <!-- Stock Indicator -->
+                                <div id="stock-indicator" class="flex items-center px-2 sm:px-3 py-1 rounded-full skeleton">
+                                    <i class="fas fa-circle text-xs mr-2"></i>
+                                    <span class="text-xs sm:text-sm font-medium">Stock: Loading...</span>
+                                </div>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <span id="product-price" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-600 dark:text-blue-400 skeleton">DZD 1,250,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Features Section -->
+                    <div class="mb-6 sm:mb-8">
+                        <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl p-4 sm:p-6 border border-blue-100 dark:border-blue-800">
+                            <h4 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 flex items-center space-x-4 rtl:space-x-reverse">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center ml-3 rtl:ml-0 rtl:mr-3">
+                                    <i class="fas fa-star text-white text-xl"></i>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span>Key Features</span>
+                                    <div id="features-loading" class="loading-indicator">
+                                        <div class="spinner"></div>
+                                        <span>Loading...</span>
+                                    </div>
+                                </div>
+                            </h4>
+                            <ul id="features-content" class="space-y-3 sm:space-y-4">
+                                <!-- Skeleton loading for features -->
+                                <li class="flex items-start space-x-6 rtl:space-x-reverse p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                                    <div class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex-shrink-0 ml-3 rtl:ml-0 rtl:mr-3 skeleton"></div>
+                                    <div class="flex-1">
+                                        <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton mb-2"></div>
+                                        <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded skeleton w-3/4"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-6 rtl:space-x-reverse p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                                    <div class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex-shrink-0 ml-3 rtl:ml-0 rtl:mr-3 skeleton"></div>
+                                    <div class="flex-1">
+                                        <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton mb-2"></div>
+                                        <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded skeleton w-2/3"></div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-6 rtl:space-x-reverse p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                                    <div class="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-lg flex-shrink-0 ml-3 rtl:ml-0 rtl:mr-3 skeleton"></div>
+                                    <div class="flex-1">
+                                        <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton mb-2"></div>
+                                        <div class="h-3 bg-gray-200 dark:bg-gray-700 rounded skeleton w-4/5"></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col space-y-6 sm:space-y-0 sm:space-x-6 sm:space-x-reverse sm:flex-row mt-8 sm:mt-12 mb-8 sm:mb-12">
+                        <button onclick="openOrderForm()" class="group relative w-full sm:flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white py-6 sm:py-8 px-8 sm:px-12 rounded-xl sm:rounded-2xl hover:from-green-600 hover:to-green-700 transition-all duration-300 font-bold text-lg sm:text-xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 active:scale-95 overflow-hidden">
+                            <!-- Animated background -->
+                            <div class="absolute inset-0 bg-gradient-to-r from-green-400 to-green-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <!-- Button content -->
+                            <div class="relative flex items-center justify-center">
+                                <span class="group-hover:scale-105 transition-transform duration-300">اطلب الان</span>
+                            </div>
+                            <!-- Ripple effect -->
+                            <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-xl sm:rounded-2xl"></div>
+                        </button>
+                        
+                        <a href="Contact.html" class="group relative w-full sm:flex-1 border-2 border-blue-600 text-blue-600 dark:text-blue-400 py-6 sm:py-8 px-8 sm:px-12 rounded-xl sm:rounded-2xl hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-300 font-bold text-lg sm:text-xl text-center flex items-center justify-center transform hover:-translate-y-1 active:scale-95 overflow-hidden">
+                            <!-- Animated background -->
+                            <div class="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-xl sm:rounded-2xl"></div>
+                            <!-- Button content -->
+                            <div class="relative flex items-center justify-center">
+                                <span class="group-hover:scale-105 transition-transform duration-300">تواصل معنا</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- Product Details Tabs -->
+        <div class="mt-8 sm:mt-12 lg:mt-20 animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden">
+                <div class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
+                    <div class="flex space-x-1 p-1 sm:p-2">
+                        <button onclick="switchTab('specifications')" class="tab-btn flex-1 py-3 sm:py-4 px-3 sm:px-6 border-b-2 border-transparent text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 font-medium active border-blue-500 text-blue-600 dark:text-blue-400 bg-white dark:bg-gray-800 rounded-t-lg transition-all duration-300 text-sm sm:text-base" data-tab="specifications">
+                            <i class="fas fa-cogs mr-1 sm:mr-2"></i>
+                            <span class="hidden sm:inline">Technical Specifications</span>
+                            <span class="sm:hidden">Specs</span>
+                        </button>
+                        <button onclick="switchTab('description')" class="tab-btn flex-1 py-3 sm:py-4 px-3 sm:px-6 border-b-2 border-transparent text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 font-medium transition-all duration-300 text-sm sm:text-base" data-tab="description">
+                            <i class="fas fa-info-circle mr-1 sm:mr-2"></i>
+                            <span class="hidden sm:inline">Description</span>
+                            <span class="sm:hidden">Info</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-4 sm:p-6 lg:p-8">
+                    <div id="specifications" class="tab-content">
+                        <h4 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-4 sm:mb-6 flex items-center">
+                            <i class="fas fa-cogs text-blue-600 mr-2 sm:mr-3"></i>
+                            <div class="flex items-center gap-3">
+                                <span>Technical Specifications</span>
+                                <div id="specs-loading" class="loading-indicator">
+                                    <div class="spinner"></div>
+                                    <span>Loading...</span>
+                                </div>
+                            </div>
+                        </h4>
+                        <div id="specifications-content" class="space-y-3 sm:space-y-4">
+                            <!-- Skeleton loading for specifications -->
+                            <div class="flex justify-between py-2 border-b border-gray-200 dark:border-gray-700">
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/3"></div>
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/4"></div>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200 dark:border-gray-700">
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/4"></div>
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/3"></div>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200 dark:border-gray-700">
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/3"></div>
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/2"></div>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200 dark:border-gray-700">
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/4"></div>
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-2/5"></div>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-200 dark:border-gray-700">
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/3"></div>
+                                <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded skeleton w-1/3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="description" class="tab-content hidden">
+                        <h4 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white mb-4 sm:mb-6 flex items-center">
+                            <i class="fas fa-info-circle text-blue-600 mr-2 sm:mr-3"></i>
+                            Product Description
+                        </h4>
+                        <div id="description-content" class="text-gray-700 dark:text-gray-300 leading-relaxed text-base sm:text-lg">
+                            <!-- Description will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Products -->
+        <div class="mt-8 sm:mt-12 lg:mt-20 animate-fade-in" style="animation-delay: 0.6s;">
+            <div class="text-center mb-6 sm:mb-8">
+                <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-2">Related Products</h3>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400">Discover more amazing products</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 skeleton"></div>
+                    <div class="p-6">
+                        <div class="h-6 skeleton rounded mb-3"></div>
+                        <div class="h-4 skeleton rounded mb-3 w-3/4"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="h-6 skeleton rounded w-1/3"></div>
+                            <div class="h-10 skeleton rounded w-1/3"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 skeleton"></div>
+                    <div class="p-6">
+                        <div class="h-6 skeleton rounded mb-3"></div>
+                        <div class="h-4 skeleton rounded mb-3 w-3/4"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="h-6 skeleton rounded w-1/3"></div>
+                            <div class="h-10 skeleton rounded w-1/3"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 skeleton"></div>
+                    <div class="p-6">
+                        <div class="h-6 skeleton rounded mb-3"></div>
+                        <div class="h-4 skeleton rounded mb-3 w-3/4"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="h-6 skeleton rounded w-1/3"></div>
+                            <div class="h-10 skeleton rounded w-1/3"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 skeleton"></div>
+                    <div class="p-6">
+                        <div class="h-6 skeleton rounded mb-3"></div>
+                        <div class="h-4 skeleton rounded mb-3 w-3/4"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="h-6 skeleton rounded w-1/3"></div>
+                            <div class="h-10 skeleton rounded w-1/3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+
+
+
+    
+    <!-- Feature Modal -->
+    <div id="feature-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-md transform transition-all duration-300 scale-95 opacity-0" id="feature-modal-content">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Add Feature</h3>
+                        <button onclick="closeFeatureModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Feature Text</label>
+                            <input type="text" id="feature-input" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors" placeholder="Enter feature description">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Icon (Optional)</label>
+                            <div class="grid grid-cols-6 gap-2 max-h-60 overflow-y-auto">
+                                <!-- CPU & Processing -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-microchip">
+                                    <i class="fas fa-microchip text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-server">
+                                    <i class="fas fa-server text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-cogs">
+                                    <i class="fas fa-cogs text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- Memory & Storage -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-memory">
+                                    <i class="fas fa-memory text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-hdd">
+                                    <i class="fas fa-hdd text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-database">
+                                    <i class="fas fa-database text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- Battery & Power -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-battery-full">
+                                    <i class="fas fa-battery-full text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-bolt">
+                                    <i class="fas fa-bolt text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-plug">
+                                    <i class="fas fa-plug text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- Connectivity -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-wifi">
+                                    <i class="fas fa-wifi text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-bluetooth">
+                                    <i class="fas fa-bluetooth text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-satellite">
+                                    <i class="fas fa-satellite text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- Display & Screen -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-mobile-alt">
+                                    <i class="fas fa-mobile-alt text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-tv">
+                                    <i class="fas fa-tv text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-desktop">
+                                    <i class="fas fa-desktop text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- Camera & Media -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-camera">
+                                    <i class="fas fa-camera text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-video">
+                                    <i class="fas fa-video text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-headphones">
+                                    <i class="fas fa-headphones text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- Performance & Speed -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-tachometer-alt">
+                                    <i class="fas fa-tachometer-alt text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-rocket">
+                                    <i class="fas fa-rocket text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-sync">
+                                    <i class="fas fa-sync text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- Security & Protection -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-shield-alt">
+                                    <i class="fas fa-shield-alt text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-lock">
+                                    <i class="fas fa-lock text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-fingerprint">
+                                    <i class="fas fa-fingerprint text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                
+                                <!-- General -->
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-check">
+                                    <i class="fas fa-check text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-star">
+                                    <i class="fas fa-star text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                                <button class="icon-option p-2 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700" data-icon="fa-heart">
+                                    <i class="fas fa-heart text-gray-600 dark:text-gray-400"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Selected: <span id="selected-icon-display">None</span></p>
+                        </div>
+                        
+                        <div class="flex space-x-3 pt-4">
+                            <button onclick="closeFeatureModal()" class="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                Cancel
+                            </button>
+                            <button onclick="saveFeature()" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                                Add Feature
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Specification Modal -->
+    <div id="spec-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-md transform transition-all duration-300 scale-95 opacity-0" id="spec-modal-content">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Add Specification</h3>
+                        <button onclick="closeSpecModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Category</label>
+                            <input type="text" id="spec-category" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors" placeholder="e.g., Display, Chip, Camera">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Value</label>
+                            <input type="text" id="spec-value" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors" placeholder="e.g., 6.1-inch Super Retina XDR display">
+                        </div>
+                        
+                        <div class="flex space-x-3 pt-4">
+                            <button onclick="closeSpecModal()" class="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                Cancel
+                            </button>
+                            <button onclick="saveSpec()" class="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                                Add Specification
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div id="order-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-2 sm:p-4">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-md max-h-[95vh] sm:max-h-[90vh] overflow-y-auto transform transition-all duration-300 scale-95 opacity-0" id="modal-content">
+                <div class="p-3 sm:p-6">
+                    <div class="flex justify-between items-center mb-3 sm:mb-6">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">نموذج الطلب</h3>
+                        <button onclick="closeOrderForm()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="order-form" class="space-y-1 sm:space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الاسم الأول</label>
+                                <input type="text" name="firstName" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors" placeholder="الاسم الأول">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">اسم العائلة</label>
+                                <input type="text" name="lastName" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors" placeholder="اسم العائلة">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">رقم الهاتف</label>
+                            <input type="tel" name="phone" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors" placeholder="+213 123 456 789">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الولاية</label>
+                            <div class="relative">
+                                <select name="wilaya" id="wilaya-select" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors">
+                                    <option value="">جاري تحميل الولايات...</option>
+                                </select>
+                                <div id="wilaya-loading" class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                                    <div class="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الدائرة</label>
+                            <select name="daira" id="daira-select" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors">
+                                <option value="">اختر الدائرة</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Delivery Pricing Section -->
+                        <div id="delivery-pricing-section" class="hidden">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">معلومات التوصيل</label>
+                            <div id="delivery-pricing-card" class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                                        <i class="fas fa-truck text-blue-600 dark:text-blue-400 text-lg"></i>
+                                        <span class="font-semibold text-gray-900 dark:text-white">التوصيل إلى مكتب البريد</span>
+                                    </div>
+                                    <div id="delivery-status" class="flex items-center space-x-1 rtl:space-x-reverse">
+                                        <i class="fas fa-circle text-xs"></i>
+                                        <span class="text-xs font-medium"></span>
+                                    </div>
+                                </div>
+                                
+                                <div id="delivery-details" class="space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-600 dark:text-gray-400">الولاية:</span>
+                                        <span id="selected-wilaya" class="text-sm font-medium text-gray-900 dark:text-white"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-600 dark:text-gray-400">رسوم التوصيل:</span>
+                                        <span id="delivery-price" class="text-lg font-bold text-blue-600 dark:text-blue-400"></span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-600 dark:text-gray-400">وقت التوصيل:</span>
+                                        <span class="text-sm font-medium text-gray-900 dark:text-white">2-4 أيام عمل</span>
+                                    </div>
+                                </div>
+                                
+                                <div id="delivery-notice" class="mt-3 p-2 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg hidden">
+                                    <div class="flex items-start space-x-2 rtl:space-x-reverse">
+                                        <i class="fas fa-exclamation-triangle text-yellow-600 dark:text-yellow-400 mt-0.5"></i>
+                                        <div class="text-xs text-yellow-800 dark:text-yellow-200">
+                                            <p class="font-medium">التوصيل غير متوفر</p>
+                                            <p>يرجى الاتصال بنا لخيارات التوصيل البديلة</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+
+
+                        <div class="flex flex-col sm:flex-row space-y-1 sm:space-y-0 sm:space-x-3 pt-1 sm:pt-3 sticky bottom-0 bg-white dark:bg-gray-800 py-2">
+                            <button type="button" onclick="closeOrderForm()" class="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                                إلغاء
+                            </button>
+                            <button type="submit" class="flex-1 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-300 font-semibold" 
+                                    data-add-to-cart="true">
+                                <i class="fas fa-shopping-cart ml-2 rtl:ml-0 rtl:mr-2"></i>إرسال الطلب
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Alert Modal -->
+    <div id="success-alert" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-sm w-full transform transition-all duration-300 scale-95 opacity-0" id="success-alert-content">
+            <div class="p-6 text-center">
+                <!-- Success Icon -->
+                <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                    <i class="fas fa-check text-white text-2xl"></i>
+                </div>
+                
+                <!-- Success Title -->
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">تم إرسال الطلب بنجاح!</h3>
+                
+                <!-- Success Message -->
+                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                    شكراً لك على طلبك! لقد استلمنا طلبك وسنتواصل معك قريباً عبر تليجرام لتأكيد تفاصيل طلبك.
+                </p>
+                
+                <!-- Order Details -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-4 mb-6 border border-blue-200 dark:border-blue-800">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-600 dark:text-gray-400">حالة الطلب:</span>
+                        <span class="text-green-600 dark:text-green-400 font-semibold">في انتظار التأكيد</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm mt-2">
+                        <span class="text-gray-600 dark:text-gray-400">وقت الاستجابة:</span>
+                        <span class="text-blue-600 dark:text-blue-400 font-semibold">خلال 24 ساعة</span>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex space-x-3">
+                    <button onclick="closeSuccessAlert()" class="flex-1 px-4 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors font-medium">
+                        إغلاق
+                    </button>
+                    <a href="Contact.html" class="flex-1 px-4 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-300 font-medium text-center">
+                        اتصل بنا
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-8 md:mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">🛍️ DH Phone</h3>
+                    <p class="text-sm md:text-base text-gray-300 mb-3 md:mb-4">شريكك الموثوق لجميع احتياجاتك من الهواتف. منتجات عالية الجودة وخدمة ممتازة وأسعار لا تقبل المنافسة مع ضمان الجودة.</p>
+                    <div class="flex space-x-3 md:space-x-4">
+                        <!-- Facebook Icon -->
+                        <a href="https://www.facebook.com/profile.php?id=100058599200790" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <!-- Instagram Icon -->
+                        <a href="coming-soon.html" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <!-- WhatsApp Icon -->
+                        <a href="https://api.whatsapp.com/message/UDDWXQWO7GXJC1?autoload=1&app_absent=0" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                        <!-- TikTok Icon -->
+                        <a href="https://www.tiktok.com/@dh.phone2?_t=ZM-8yC4GUv4nyy&_r=1" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="TikTok">
+                            <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-.88-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-base md:text-lg font-semibold mb-3 md:mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-sm md:text-base text-gray-300 hover:text-white transition-colors duration-300">الرئيسية</a></li>
+                        <li><a href="porduct.html" class="text-sm md:text-base text-gray-300 hover:text-white transition-colors duration-300">المنتجات</a></li>
+                        <li><a href="Contact.html" class="text-sm md:text-base text-gray-300 hover:text-white transition-colors duration-300">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-base md:text-lg font-semibold mb-3 md:mb-4">معلومات الاتصال</h4>
+                    <div class="space-y-2 text-sm md:text-base text-gray-300">
+                        <p>📞 0559364881</p>
+                        <p>📍 <a href="https://www.google.com/maps/place/DH+phone/@35.531125,-0.190004,144m/data=!3m1!1e3!4m6!3m5!1s0xd7e3d9d8913e5e9:0x463fa5ab4ea63ab3!8m2!3d35.5311248!4d-0.1900038!16s%2Fg%2F11tnyjcw86?hl=en&entry=ttu&g_ep=EgoyMDI1MDcyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">موقعنا</a></p>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 mt-6 md:mt-8 pt-6 md:pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-xs md:text-sm text-gray-400 text-center md:text-left">
+                        © 2025 DH Phone. جميع الحقوق محفوظة.
+                    </p>
+                    <div class="flex items-center space-x-2 mt-3 md:mt-0">
+                        <span class="text-xs md:text-sm text-gray-400">صنع بـ</span>
+                        <svg class="w-3 h-3 md:w-4 md:h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="text-xs md:text-sm text-gray-400">بواسطة <a href="https://www.instagram.com/tayabe_doom_?igsh=c29raG8xMXA1cHV5" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">tayabedoom</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button for Quick Order -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="openOrderForm()" class="group relative bg-gradient-to-r from-green-500 to-green-600 text-white p-4 rounded-full shadow-2xl hover:shadow-3xl transform hover:scale-110 active:scale-95 transition-all duration-300 overflow-hidden">
+            <!-- Animated background -->
+            <div class="absolute inset-0 bg-gradient-to-r from-green-400 to-green-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
+            <!-- Button content -->
+            <div class="relative">
+                <i class="fas fa-shopping-cart text-2xl group-hover:animate-bounce"></i>
+            </div>
+            <!-- Ripple effect -->
+            <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-full"></div>
+        </button>
+        
+        <!-- Tooltip -->
+        <div class="absolute bottom-full right-0 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+            Order Now
+            <div class="absolute top-full right-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    
+    <!-- Product Display Script -->
+    <script>
+        // Display product info when loaded
+        function displayProductInfo() {
+            const productTitle = document.getElementById('product-title');
+            const productPrice = document.getElementById('product-price');
+            
+            if (productTitle) productTitle.textContent = 'iPhone 15 Pro';
+            if (productPrice) productPrice.textContent = 'DZD 1,250,000';
+        }
+        
+        // Mobile menu functionality
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const hamburgerOverlay = document.getElementById('hamburger-overlay');
+        const closeMenu = document.getElementById('close-menu');
+        
+        function openMenu() {
+            hamburgerMenu.classList.add('open');
+            hamburgerOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMenuFunc() {
+            hamburgerMenu.classList.remove('open');
+            hamburgerOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenu.addEventListener('click', closeMenuFunc);
+        hamburgerOverlay.addEventListener('click', closeMenuFunc);
+        
+        // Language toggle
+        const languageToggle = document.getElementById('language-toggle');
+        const languageDropdown = document.getElementById('language-dropdown');
+        const languageOptions = document.querySelectorAll('.language-option');
+        
+        languageToggle.addEventListener('click', () => {
+            languageDropdown.classList.toggle('active');
+        });
+        
+        languageOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const lang = option.dataset.lang;
+                const langText = option.textContent.split(' ')[1];
+                languageToggle.querySelector('span').textContent = `🌐 ${langText}`;
+                languageDropdown.classList.remove('active');
+                localStorage.setItem('lang', lang);
+            });
+        });
+        
+        // Load saved language
+        const savedLang = localStorage.getItem('lang');
+        if (savedLang) {
+            const option = document.querySelector(`[data-lang="${savedLang}"]`);
+            if (option) {
+                const langText = option.textContent.split(' ')[1];
+                languageToggle.querySelector('span').textContent = `🌐 ${langText}`;
+            }
+        }
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!languageToggle.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.remove('active');
+            }
+        });
+
+        // Enhanced Order Form Functionality
+        function openOrderForm() {
+            const modal = document.getElementById('order-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            if (modal && modalContent) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+                
+
+                loadWilayas();
+                
+                // Track order button click
+                
+                if (window.FacebookPixel && window.FacebookPixel.trackOrderClick) {
+                    window.FacebookPixel.trackOrderClick();
+                }
+            }
+        }
+
+        // Facebook Pixel Product Page Tracking
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get product information from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const productHandle = urlParams.get('product');
+            
+            if (productHandle) {
+                
+                
+                // Track product page view with Facebook Pixel
+                if (window.FacebookPixel && window.FacebookPixel.trackProductView) {
+                    window.FacebookPixel.trackProductView(productHandle, 'Product', 0);
+                }
+            }
+
+            // Track WhatsApp contact button clicks
+            const whatsappButtons = document.querySelectorAll('a[href*="whatsapp"]');
+            whatsappButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    
+                    if (window.FacebookPixel && window.FacebookPixel.trackWhatsAppClick) {
+                        window.FacebookPixel.trackWhatsAppClick();
+                    }
+                });
+            });
+
+            // Track contact form submissions
+            const contactForms = document.querySelectorAll('form');
+            contactForms.forEach(form => {
+                form.addEventListener('submit', function() {
+                    
+                    if (window.FacebookPixel && window.FacebookPixel.trackContactForm) {
+                        window.FacebookPixel.trackContactForm();
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <!-- Google Tag Manager Configuration -->
+    <script src="gtm-config.js"></script>
+    
+    <!-- Facebook Pixel Tracking -->
+    <script src="facebook-pixel.js"></script>
+    
+    <!-- Firebase Product Tracking -->
+    <script src="product-in.js"></script>
+</body>
+</html> 
+
+
+

@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - DH Phone</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Firebase Configuration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, serverTimestamp, getDocs, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKB4phQCo436MX5wTX_HEoMbh1Y6JkrJY",
+            authDomain: "testing-filed.firebaseapp.com",
+            projectId: "testing-filed",
+            storageBucket: "testing-filed.firebasestorage.app",
+            messagingSenderId: "241462417456",
+            appId: "1:241462417456:web:6089931c1c75131c4535f5",
+            measurementId: "G-H27L480MKE"
+        };
+
+        let app, db, storage;
+        
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            storage = getStorage(app);
+            
+            // Make Firebase services available globally
+            window.db = db;
+            window.storage = storage;
+            window.collection = collection;
+            window.doc = doc;
+            window.getDoc = getDoc;
+            window.setDoc = setDoc;
+            window.addDoc = addDoc;
+            window.serverTimestamp = serverTimestamp;
+            window.getDocs = getDocs;
+            window.deleteDoc = deleteDoc;
+            window.query = query;
+            window.where = where;
+            window.ref = ref;
+            window.uploadBytes = uploadBytes;
+            window.getDownloadURL = getDownloadURL;
+            window.deleteObject = deleteObject;
+            
+            console.log('Firebase initialized successfully');
+            
+        } catch (error) {
+            console.error('Error initializing Firebase:', error);
+        }
+    </script>
+
+    <!-- Firebase Products Service -->
+    <script src="firebase-products.js"></script>
+    
+    <style>
+        /* Arabic Font Support */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* RTL Fixes */
+        body {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        /* Fix spacing issues in RTL */
+        .space-x-2 > * + * {
+            margin-right: 0.5rem;
+            margin-left: 0;
+        }
+        
+        .space-x-3 > * + * {
+            margin-right: 0.75rem;
+            margin-left: 0;
+        }
+        
+        .space-x-4 > * + * {
+            margin-right: 1rem;
+            margin-left: 0;
+        }
+        
+        .space-x-6 > * + * {
+            margin-right: 1.5rem;
+            margin-left: 0;
+        }
+        
+        /* Fix flex direction for RTL */
+        
+        /* Photo Reordering Styles */
+        .reorderable-image {
+            cursor: move;
+            transition: border-color 0.2s ease;
+            border: 2px solid transparent;
+            position: relative;
+            border-radius: 8px;
+        }
+        
+        .reorderable-image:hover {
+            border-color: #3b82f6;
+        }
+        
+        .reorderable-image.dragging {
+            opacity: 0.6;
+            z-index: 1000;
+        }
+        
+        .reorderable-image.drag-over {
+            border-color: #10b981;
+        }
+        
+        .reorderable-image .order-number {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            background: #3b82f6;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 8px;
+        }
+        
+        .reorderable-image .drag-handle {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 4px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        
+        .reorderable-image:hover .drag-handle {
+            opacity: 1;
+        }
+        
+        .flex.items-center.space-x-2 {
+            flex-direction: row-reverse;
+        }
+        
+        .flex.items-center.space-x-3 {
+            flex-direction: row-reverse;
+        }
+        
+        .flex.items-center.space-x-4 {
+            flex-direction: row-reverse;
+        }
+        
+        .flex.items-center.space-x-6 {
+            flex-direction: row-reverse;
+        }
+        
+        /* Fix input padding for RTL */
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"], 
+        input[type="number"],
+        textarea,
+        select {
+            padding-right: 0.75rem;
+            padding-left: 0.75rem;
+        }
+        
+        /* Fix icon positioning */
+        .fas, .far, .fab {
+            margin-left: 0.25rem;
+            margin-right: 0;
+        }
+        
+        /* Fix button text alignment */
+        button {
+            text-align: center;
+        }
+        
+        /* Fix form labels */
+        label {
+            text-align: right;
+            display: block;
+        }
+        
+        /* Fix search input icon */
+        .relative .fas.fa-search {
+            right: 0.75rem;
+            left: auto;
+        }
+        
+        /* Fix tab navigation */
+        .tab-btn {
+            text-align: center;
+        }
+        
+        /* Fix modal content */
+        .modal-content {
+            text-align: right;
+        }
+        
+        /* Fix dropdown menus */
+        .dropdown-menu {
+            text-align: right;
+        }
+        
+        /* Fix grid layouts for RTL */
+        .grid {
+            direction: rtl;
+        }
+        
+        /* Fix flex containers */
+        .flex {
+            direction: rtl;
+        }
+        
+        /* Fix text alignment in cards */
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Fix modal positioning */
+        .modal {
+            direction: rtl;
+        }
+        
+        /* Fix tooltip positioning */
+        .tooltip {
+            direction: rtl;
+        }
+        
+        /* Convert Arabic numerals to English numerals */
+        * {
+            font-variant-numeric: normal;
+        }
+        
+        /* Force English numerals for specific elements */
+        .english-numbers {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Convert all numbers to English */
+        body, 
+        .text-3xl, 
+        .text-2xl, 
+        .text-xl, 
+        .text-lg, 
+        .text-base, 
+        .text-sm, 
+        .text-xs {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Image preview styles */
+        .image-preview {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .image-preview:hover {
+            border-color: #3b82f6;
+            transform: scale(1.02);
+        }
+        
+        /* Upload area styles */
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: #3b82f6;
+            background-color: #f0f9ff;
+        }
+        
+        .upload-area.dragover {
+            transform: scale(1.02);
+        }
+        
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .success-message {
+            background-color: #dcfce7;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+        
+        .error-message {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+        }
+        
+        /* Firestore Usage Counter Styles */
+        #refresh-usage:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .usage-card {
+            transition: all 0.2s ease;
+        }
+        
+        .usage-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        #usage-progress {
+            transition: width 0.5s ease, background-color 0.3s ease;
+        }
+        
+        /* Quota status colors */
+        .quota-safe { color: #059669; }
+        .quota-warning { color: #d97706; }
+        .quota-critical { color: #dc2626; }
+        
+        /* Inventory Management Styles */
+        .inventory-field {
+            transition: all 0.3s ease;
+        }
+        
+        .inventory-field:focus {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+        
+        #stock-status-display {
+            animation: slideInUp 0.3s ease-out;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-200">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-cog text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold">لوحة الإدارة</h1>
+                        <p class="text-blue-100 text-sm">نظام إدارة DH Phone</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 text-blue-100">
+                        <i class="fas fa-clock"></i>
+                        <span id="current-time"></span>
+                    </div>
+                    <a href="index.html" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2">
+                        <i class="fas fa-home"></i>
+                        <span>العودة للموقع</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-all duration-300">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-blue-100 text-sm font-medium">إجمالي المنتجات</p>
+                        <p id="total-products" class="text-3xl font-bold">0</p>
+                        <p class="text-blue-100 text-xs mt-1">جميع المنتجات</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-box text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+                    
+            <div class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-all duration-300">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-green-100 text-sm font-medium">المنتجات المتوفرة</p>
+                        <p id="available-products" class="text-3xl font-bold">0</p>
+                        <p class="text-green-100 text-xs mt-1">متوفرة للبيع</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-check-circle text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+                    
+            <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-all duration-300">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-yellow-100 text-sm font-medium">المنتجات المميزة</p>
+                        <p id="featured-products" class="text-3xl font-bold">0</p>
+                        <p class="text-yellow-100 text-xs mt-1">منتجات مميزة</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+                    
+            <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-all duration-300">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-purple-100 text-sm font-medium">إجمالي الصور</p>
+                        <p id="total-images" class="text-3xl font-bold">0</p>
+                        <p class="text-purple-100 text-xs mt-1">صور المنتجات</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-images text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Firestore Usage Counter -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg mb-8 overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-900/30 border-b border-blue-200 dark:border-blue-700">
+                <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
+                    <i class="fas fa-database text-blue-500 mr-2"></i>
+                    مراقبة استخدام Firestore
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <!-- Document Count -->
+                    <div class="usage-card bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-900/30 rounded-lg p-4 border border-blue-200 dark:border-blue-700">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-blue-600 dark:text-blue-400 font-medium">عدد المستندات</p>
+                                <p id="document-count" class="text-2xl font-bold text-blue-900 dark:text-blue-100">-</p>
+                                <p class="text-xs text-blue-600 dark:text-blue-400 mt-1">إجمالي المنتجات</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-alt text-white text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Storage Usage -->
+                    <div class="usage-card bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-900/30 rounded-lg p-4 border border-green-200 dark:border-green-700">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-green-600 dark:text-green-400 font-medium">استخدام التخزين</p>
+                                <p id="storage-usage" class="text-2xl font-bold text-green-900 dark:text-green-100">-</p>
+                                <p class="text-xs text-green-600 dark:text-green-400 mt-1">الحجم المقدر</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-hdd text-white text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quota Status -->
+                    <div class="usage-card bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-900/30 rounded-lg p-4 border border-purple-200 dark:border-purple-700">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-purple-600 dark:text-purple-400 font-medium">حالة الحصة</p>
+                                <p id="quota-status" class="text-2xl font-bold text-purple-900 dark:text-purple-100">-</p>
+                                <p class="text-xs text-purple-600 dark:text-purple-400 mt-1">مستوى الاستخدام</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chart-pie text-white text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Usage Progress Bar -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">استخدام الحصة المجانية</span>
+                        <span id="usage-percentage" class="text-sm font-bold text-gray-900 dark:text-white">-</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div id="usage-progress" class="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-2">
+                        <span>0</span>
+                        <span>1GB (المجاني)</span>
+                    </div>
+                </div>
+                
+                <!-- Detailed Breakdown -->
+                <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 mt-4">
+                    <h4 class="text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">تفاصيل الحساب:</h4>
+                    <div class="text-xs text-blue-600 dark:text-blue-400 space-y-1">
+                        <p>• حجم المستند: ~2-5KB لكل منتج</p>
+                        <p>• حجم الصور: ~200KB لكل صورة (مقدر)</p>
+                        <p>• إجمالي التخزين = المستندات + الصور</p>
+                    </div>
+                </div>
+                
+                <!-- Refresh Button -->
+                <div class="mt-4 text-center">
+                    <button id="refresh-usage" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center mx-auto space-x-2">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>تحديث البيانات</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg mb-8 overflow-hidden">
+             <div class="px-6 py-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 border-b border-gray-200 dark:border-gray-700">
+                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
+                     <i class="fas fa-bolt text-yellow-500 mr-2"></i>
+                     إجراءات سريعة
+                 </h2>
+             </div>
+             <div class="p-6">
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                     <button onclick="switchTab('add-product', document.querySelector('[data-tab=\'add-product\']'))" class="group flex items-center justify-center p-6 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                         <div class="text-center">
+                             <i class="fas fa-plus text-3xl mb-3 group-hover:scale-110 transition-transform"></i>
+                             <span class="text-lg font-semibold">إضافة منتج جديد</span>
+                         </div>
+                        </button>
+                     <button onclick="switchTab('products', document.querySelector('[data-tab=\'products\']'))" class="group flex items-center justify-center p-6 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-xl hover:from-purple-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                         <div class="text-center">
+                             <i class="fas fa-list text-3xl mb-3 group-hover:scale-110 transition-transform"></i>
+                             <span class="text-lg font-semibold">عرض جميع المنتجات</span>
+                         </div>
+                        </button>
+                     <button onclick="switchTab('landing-pages', document.querySelector('[data-tab=\'landing-pages\']'))" class="group flex items-center justify-center p-6 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-xl hover:from-green-600 hover:to-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                         <div class="text-center">
+                             <i class="fas fa-globe text-3xl mb-3 group-hover:scale-110 transition-transform"></i>
+                             <span class="text-lg font-semibold">إدارة الصفحات</span>
+                         </div>
+                        </button>
+                            </div>
+                    </div>
+                    </div>
+
+         <!-- Tabs -->
+         <div class="bg-white dark:bg-gray-800 rounded-lg shadow mb-8">
+             <div class="border-b border-gray-200 dark:border-gray-700">
+                 <nav class="flex space-x-8 px-6">
+                                          <button onclick="switchTab('products', this)" class="tab-btn py-4 px-1 border-b-2 border-blue-500 text-blue-600 dark:text-blue-400 font-medium text-sm" data-tab="products">
+                         <i class="fas fa-box mr-2"></i>
+                         إدارة المنتجات
+                     </button>
+                     <button onclick="switchTab('add-product', this)" class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 font-medium text-sm" data-tab="add-product">
+                         <i class="fas fa-plus mr-2"></i>
+                         إضافة منتج جديد
+                     </button>
+                     <button onclick="switchTab('landing-pages', this)" class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 font-medium text-sm" data-tab="landing-pages">
+                         <i class="fas fa-globe mr-2"></i>
+                         إدارة الصفحات
+                     </button>
+                     <button onclick="switchTab('images', this)" class="tab-btn py-4 px-1 border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 font-medium text-sm" data-tab="images">
+                         <i class="fas fa-images mr-2"></i>
+                         إدارة الصور
+                     </button>
+                 </nav>
+                </div>
+                    </div>
+
+        <!-- Products Tab -->
+        <div id="products-tab" class="tab-content">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-lg font-medium text-gray-900 dark:text-white">إدارة المنتجات</h2>
+                        <div class="flex items-center space-x-4">
+                            <div class="relative">
+                                <input type="text" id="product-search-admin" placeholder="البحث في المنتجات..." class="px-4 py-2 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                            <select id="category-filter" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                <option value="">جميع الفئات</option>
+                                <option value="Smartphones">هواتف ذكية</option>
+                                <option value="Tablets">أجهزة لوحية</option>
+                                <option value="Accessories">ملحقات</option>
+                                <option value="Laptops">حواسيب محمولة</option>
+                                <option value="Watches">ساعات ذكية</option>
+                                <option value="Maintenance">صيانة</option>
+                                <option value="Maine">Maine</option>
+                            </select>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="selectAllProducts()" class="px-3 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                                    <i class="fas fa-check-square mr-1"></i>
+                                    تحديد الكل
+                                </button>
+                                                            <button onclick="bulkDeleteProducts()" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                                <i class="fas fa-trash mr-1"></i>
+                                حذف المحدد
+                            </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div id="products-list" class="space-y-4">
+                        <!-- Products will be loaded here -->
+                        <div class="text-center py-8">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                            <p class="mt-2 text-gray-600 dark:text-gray-400">جاري تحميل المنتجات...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Add Product Tab -->
+        <div id="add-product-tab" class="tab-content hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                    <h2 class="text-lg font-medium text-gray-900 dark:text-white">إضافة منتج جديد</h2>
+                </div>
+                <div class="p-6">
+                    <form id="add-product-form" class="space-y-6">
+                <!-- Basic Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    اسم المنتج *
+                                </label>
+                                <input type="text" name="title" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+            </div>
+
+                        <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    السعر (DZD) *
+                                </label>
+                                <input type="number" name="price" required min="0" step="0.01" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    الفئة *
+                                </label>
+                                                                                                  <div class="space-y-2">
+                                     <select id="category-select" onchange="handleCategoryChange()" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                         <option value="">اختر الفئة</option>
+                                         <option value="Smartphones">هواتف ذكية</option>
+                                         <option value="Tablets">أجهزة لوحية</option>
+                                         <option value="Accessories">ملحقات</option>
+                                         <option value="Laptops">حواسيب محمولة</option>
+                                         <option value="Watches">ساعات ذكية</option>
+                                         <option value="Maintenance">صيانة</option>
+                                         <option value="Maine">Maine</option>
+                                         <option value="custom">إضافة فئة مخصصة...</option>
+                                     </select>
+                                     <input type="text" id="custom-category" name="category" placeholder="اكتب اسم الفئة المخصصة" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white hidden">
+                        </div>
+                </div>
+
+                    <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    الشركة المصنعة
+                                </label>
+                                <input type="text" name="vendor" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+            </div>
+
+            <!-- Inventory Management -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        الكمية المتوفرة *
+                    </label>
+                    <input type="number" name="stockQuantity" required min="0" value="1" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white inventory-field" onchange="updateStockStatus()">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">عدد القطع المتوفرة</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        حالة المخزون
+                    </label>
+                    <select name="stockStatus" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white inventory-field" onchange="updateStockStatus()">
+                        <option value="in_stock">متوفر في المخزون</option>
+                        <option value="low_stock">مخزون منخفض</option>
+                        <option value="out_of_stock">نفذ من المخزون</option>
+                        <option value="pre_order">طلب مسبق</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        حد التنبيه
+                    </label>
+                    <input type="number" name="lowStockThreshold" min="0" value="5" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white inventory-field" onchange="updateStockStatus()">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">تنبيه عند انخفاض المخزون</p>
+                </div>
+            </div>
+
+            <!-- Stock Status Display -->
+            <div id="stock-status-display" class="hidden p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <div id="stock-status-icon" class="w-6 h-6 rounded-full"></div>
+                    <div>
+                        <h4 id="stock-status-title" class="text-sm font-semibold text-gray-700 dark:text-gray-300"></h4>
+                        <p id="stock-status-message" class="text-xs text-gray-500 dark:text-gray-400"></p>
+                    </div>
+                </div>
+            </div>
+
+                        <!-- Description -->
+                <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                وصف المنتج
+                            </label>
+                            <textarea name="description" rows="4" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"></textarea>
+                        </div>
+            
+                                                 <!-- Image Upload -->
+                        <div>
+                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                 صور المنتج (الحد الأقصى 6 صور)
+                             </label>
+                             
+                                                      <!-- Upload Methods -->
+                         <div class="mb-4">
+                             <!-- File Upload -->
+                             <div class="upload-area" id="upload-area">
+                                 <input type="file" id="image-input" multiple accept="image/*" class="hidden">
+                                 <div class="text-center">
+                                     <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                     <p class="text-gray-600 dark:text-gray-400 mb-2">اسحب وأفلت الصور هنا أو انقر للاختيار</p>
+                                     <p class="text-sm text-gray-500 dark:text-gray-500">PNG, JPG, JPEG حتى 5MB لكل صورة</p>
+                                     <p class="text-xs text-blue-600 dark:text-blue-400 mt-2">يتم حفظ الصور مباشرة في قاعدة البيانات</p>
+                    </div>
+                    </div>
+                </div>
+
+                             <!-- Image Preview Container -->
+                             <div id="image-preview-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                                 <!-- Image previews will be shown here -->
+                             </div>
+                             
+                             <!-- Photo Reordering Section -->
+                             <div id="photo-reordering-section" class="mt-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hidden">
+                                 <div class="flex items-center justify-between mb-3">
+                                     <h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300">ترتيب الصور</h4>
+                                     <div class="flex space-x-2 rtl:space-x-reverse">
+                                         <button type="button" id="save-image-order" class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-xs rounded transition-colors">
+                                             حفظ الترتيب
+                                         </button>
+                                         <button type="button" id="reset-image-order" class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded transition-colors">
+                                             إعادة تعيين
+                                         </button>
+                                     </div>
+                                 </div>
+                                 <div id="reorderable-images" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                                     <!-- Reorderable images will be shown here -->
+                                 </div>
+                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">اسحب الصور لإعادة ترتيبها</p>
+                             </div>
+                
+                             <!-- Upload Progress -->
+                             <div id="upload-progress" class="hidden mt-4">
+                                 <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                     <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                                 <p id="progress-text" class="text-sm text-gray-600 dark:text-gray-400 mt-2">جاري رفع الصور...</p>
+                    </div>
+                        </div>
+                
+                                                 <!-- Features -->
+                <div>
+                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                 المميزات
+                             </label>
+                    <div id="features-container" class="space-y-3">
+                                 <!-- Feature fields will be added here -->
+                    </div>
+                             <button type="button" onclick="addFeature()" class="mt-3 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                                 <i class="fas fa-plus mr-2"></i>
+                                 إضافة ميزة
+                    </button>
+            </div>
+
+                        <!-- Specifications -->
+                <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                المواصفات التقنية
+                            </label>
+                            <div id="specifications-container" class="space-y-3">
+                                <div class="flex space-x-3">
+                                    <input type="text" placeholder="اسم المواصفة" class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                    <input type="text" placeholder="القيمة" class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                    <button type="button" onclick="removeSpecification(this)" class="px-3 py-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                            <button type="button" onclick="addSpecification()" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-plus mr-2"></i>
+                                إضافة مواصفة
+                    </button>
+    </div>
+
+                        <!-- Options -->
+                        <div class="flex items-center space-x-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="available" checked class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                <span class="mr-2 text-sm text-gray-700 dark:text-gray-300">متوفر للبيع</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" name="featured" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                <span class="mr-2 text-sm text-gray-700 dark:text-gray-300">منتج مميز</span>
+                            </label>
+    </div>
+
+                                                 <!-- Submit Button -->
+                         <div class="flex justify-end space-x-3">
+                             <button type="button" id="cancel-edit" onclick="cancelEdit()" class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-medium hidden">
+                                 <i class="fas fa-times mr-2"></i>
+                                 إلغاء التعديل
+                             </button>
+                             <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                                 <i class="fas fa-save mr-2"></i>
+                                 حفظ المنتج
+                    </button>
+            </div>
+                    </form>
+                    </div>
+                    </div>
+                </div>
+                
+        <!-- Landing Pages Tab -->
+        <div id="landing-pages-tab" class="tab-content hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-lg font-medium text-gray-900 dark:text-white">إدارة الصفحات</h2>
+                        <button onclick="createNewLandingPage()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>
+                            إنشاء صفحة جديدة
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div id="landing-pages-list" class="space-y-4">
+                        <!-- Landing pages will be loaded here -->
+                        <div class="text-center py-8">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                            <p class="mt-2 text-gray-600 dark:text-gray-400">جاري تحميل الصفحات...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                
+        <!-- Images Tab -->
+        <div id="images-tab" class="tab-content hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-lg font-medium text-gray-900 dark:text-white">إدارة الصور</h2>
+                        <button onclick="refreshImages()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-sync-alt mr-2"></i>
+                            تحديث
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div id="images-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+                        <!-- Images will be loaded here -->
+                        <div class="text-center py-8 col-span-full">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                            <p class="mt-2 text-gray-600 dark:text-gray-400">جاري تحميل الصور...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+         <!-- Success/Error Messages -->
+     <div id="message-container" class="fixed top-4 right-4 z-50 hidden">
+         <div id="message" class="px-6 py-4 rounded-lg shadow-lg max-w-sm">
+             <div class="flex items-center">
+                 <i id="message-icon" class="mr-3"></i>
+                 <p id="message-text"></p>
+                </div>
+                </div>
+            </div>
+
+    <!-- Product Selection Modal -->
+    <div id="product-selection-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-700 dark:to-gray-800">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">اختيار المنتجات للصفحة</h3>
+                        <button onclick="closeProductSelectionModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="mb-4">
+                        <input type="text" id="product-search" placeholder="البحث في المنتجات..." class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    </div>
+                    <div id="product-selection-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-96 overflow-y-auto">
+                        <!-- Products will be loaded here -->
+                    </div>
+                    <div class="mt-6 flex justify-end space-x-3">
+                        <button onclick="closeProductSelectionModal()" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                            إلغاء
+                        </button>
+                        <button onclick="saveSelectedProducts()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            حفظ المنتجات المختارة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            
+
+    
+    <script>
+        let uploadedImages = [];
+        let currentProducts = [];
+
+        // Initialize admin panel
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Admin panel initializing...');
+            
+            // Convert Arabic numerals to English numerals
+            convertArabicToEnglishNumerals();
+            
+            // Check if Firebase is available
+            if (!window.db) {
+                console.error('Firebase database is not available');
+                showMessage('خطأ: Firebase غير متاح', 'error');
+            }
+            
+            // Check if Firebase products service is available
+            if (!window.firebaseProducts) {
+                console.error('Firebase products service is not available');
+                showMessage('خطأ: خدمة المنتجات غير متاحة', 'error');
+            }
+            
+            loadProducts();
+            loadLandingPages();
+            loadImages();
+            setupImageUpload();
+            updateStats();
+            
+            // Initialize Firestore usage monitoring
+            initializeFirestoreUsage();
+            
+            // Update time every second
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            
+            // Setup product search
+            const productSearch = document.getElementById('product-search');
+            if (productSearch) {
+                productSearch.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    filterProductsForSelection(searchTerm);
+                });
+            }
+            
+            // Setup admin product search and filter
+            const productSearchAdmin = document.getElementById('product-search-admin');
+            const categoryFilter = document.getElementById('category-filter');
+            
+            if (productSearchAdmin) {
+                productSearchAdmin.addEventListener('input', function(e) {
+                    filterAdminProducts();
+                });
+            }
+            
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', function(e) {
+                    filterAdminProducts();
+                });
+            }
+            
+            console.log('Admin panel initialized successfully');
+        });
+
+        // Tab switching
+        function switchTab(tabName, clickedElement = null) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600', 'dark:text-blue-400');
+                btn.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+            });
+            
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName + '-tab');
+            if (selectedTab) {
+                selectedTab.classList.remove('hidden');
+                
+                // Load specific data for certain tabs
+                if (tabName === 'landing-pages') {
+                    loadLandingPages();
+                } else if (tabName === 'images') {
+                    loadImages();
+                }
+            }
+            
+            // Add active class to clicked button (if provided)
+            if (clickedElement) {
+                clickedElement.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+                clickedElement.classList.add('border-blue-500', 'text-blue-600', 'dark:text-blue-400');
+            } else {
+                // Find the button by data-tab attribute
+                const button = document.querySelector(`[data-tab="${tabName}"]`);
+                if (button) {
+                    button.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+                    button.classList.add('border-blue-500', 'text-blue-600', 'dark:text-blue-400');
+                }
+            }
+        }
+
+        // Load products
+        async function loadProducts() {
+            try {
+                const products = await window.firebaseProducts.getAllProducts();
+                currentProducts = products;
+                displayProducts(products);
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showMessage('خطأ في تحميل المنتجات', 'error');
+            }
+        }
+
+        // Display products
+        function displayProducts(products) {
+            const container = document.getElementById('products-list');
+            
+            if (products.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-box-open text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 dark:text-gray-400">لا توجد منتجات</p>
+                        <button onclick="switchTab('add-product', document.querySelector('[data-tab=\'add-product\']'))" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>
+                            إضافة منتج جديد
+                        </button>
+                </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = products.map(product => `
+                <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 bg-white dark:bg-gray-800">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <input type="checkbox" id="product-${product.id}" class="product-checkbox w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                        </div>
+                        <div class="relative">
+                            <img src="${product.images && product.images.length > 0 ? product.images[0] : 'https://placehold.co/100x100?text=No+Image'}" 
+                                 alt="${product.title}" 
+                                 class="w-20 h-20 object-cover rounded-lg">
+                            ${product.featured ? '<div class="absolute -top-2 -right-2 bg-yellow-500 text-white px-2 py-1 rounded-full text-xs"><i class="fas fa-star"></i></div>' : ''}
+                            ${!product.available ? '<div class="absolute inset-0 bg-red-500/20 rounded-lg flex items-center justify-center"><span class="bg-red-500 text-white px-2 py-1 rounded text-xs">غير متوفر</span></div>' : ''}
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-1">${product.title}</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">${product.category || 'غير محدد'}</p>
+                            <div class="flex items-center space-x-4">
+                                <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">${window.firebaseProducts.formatPrice(product.price)}</p>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">${product.images ? product.images.length : 0} صور</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="editProduct('${product.id}')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                                <i class="fas fa-edit"></i>
+                                <span>تعديل</span>
+                            </button>
+                            <button onclick="deleteProduct('${product.id}')" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center space-x-2">
+                                <i class="fas fa-trash"></i>
+                                <span>حذف</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Setup image upload
+        function setupImageUpload() {
+            const uploadArea = document.getElementById('upload-area');
+            const imageInput = document.getElementById('image-input');
+            
+            if (!uploadArea || !imageInput) {
+                console.warn('Upload elements not found');
+                return;
+            }
+            
+            // Remove existing event listeners by cloning elements
+            const newUploadArea = uploadArea.cloneNode(true);
+            const newImageInput = imageInput.cloneNode(true);
+            uploadArea.parentNode.replaceChild(newUploadArea, uploadArea);
+            imageInput.parentNode.replaceChild(newImageInput, imageInput);
+            
+            // Click to upload
+            newUploadArea.addEventListener('click', () => {
+                newImageInput.click();
+            });
+            
+            // Drag and drop
+            newUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                newUploadArea.classList.add('dragover');
+            });
+            
+            newUploadArea.addEventListener('dragleave', (e) => {
+                newUploadArea.classList.remove('dragover');
+            });
+            
+            newUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                newUploadArea.classList.remove('dragover');
+                const files = Array.from(e.dataTransfer.files);
+                handleImageFiles(files);
+            });
+            
+            // File input change
+            newImageInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                handleImageFiles(files);
+                // Clear the input to allow uploading the same file again
+                e.target.value = '';
+            });
+            
+            // Setup photo reordering buttons
+            setupPhotoReorderingButtons();
+            
+            // Initialize Firestore usage monitoring
+            initializeFirestoreUsage();
+        }
+        
+        // Setup photo reordering buttons
+        function setupPhotoReorderingButtons() {
+            const saveOrderBtn = document.getElementById('save-image-order');
+            const resetOrderBtn = document.getElementById('reset-image-order');
+            
+            if (saveOrderBtn) {
+                saveOrderBtn.addEventListener('click', saveImageOrder);
+            }
+            
+            if (resetOrderBtn) {
+                resetOrderBtn.addEventListener('click', resetImageOrder);
+            }
+        }
+        
+        // Firestore Usage Monitoring
+        function initializeFirestoreUsage() {
+            const refreshBtn = document.getElementById('refresh-usage');
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', updateFirestoreUsage);
+            }
+            
+            // Load usage data on page load
+            updateFirestoreUsage();
+        }
+        
+        async function updateFirestoreUsage() {
+            try {
+                // Show loading state
+                const refreshBtn = document.getElementById('refresh-usage');
+                if (refreshBtn) {
+                    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>جاري التحديث...';
+                    refreshBtn.disabled = true;
+                }
+                
+                // Get document count
+                const documentCount = await getDocumentCount();
+                
+                // Get storage usage (estimated)
+                const storageUsage = await getStorageUsage();
+                
+                // Calculate quota status
+                const quotaStatus = calculateQuotaStatus(documentCount, storageUsage);
+                
+                // Update UI
+                updateUsageUI(documentCount, storageUsage, quotaStatus);
+                
+            } catch (error) {
+                console.error('Error updating Firestore usage:', error);
+                showMessage('خطأ في تحديث بيانات الاستخدام', 'error');
+            } finally {
+                // Reset button state
+                if (refreshBtn) {
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt mr-2"></i>تحديث';
+                    refreshBtn.disabled = false;
+                }
+            }
+        }
+        
+        async function getDocumentCount() {
+            try {
+                if (!window.firebaseProducts) {
+                    return 0;
+                }
+                
+                const products = await window.firebaseProducts.getAllProducts();
+                return products.length;
+            } catch (error) {
+                console.error('Error getting document count:', error);
+                return 0;
+            }
+        }
+        
+        async function getStorageUsage() {
+            try {
+                const products = await window.firebaseProducts.getAllProducts();
+                let totalStorageBytes = 0;
+                
+                products.forEach(product => {
+                    // Calculate actual product document size
+                    const productData = JSON.stringify(product);
+                    totalStorageBytes += productData.length; // Document size in bytes
+                    
+                    // Calculate image storage (more realistic estimation)
+                    if (product.images && product.images.length > 0) {
+                        product.images.forEach(imageUrl => {
+                            // Estimate based on typical web image sizes
+                            // Small thumbnails: ~50KB, Medium: ~150KB, Large: ~300KB
+                            // We'll use an average of ~200KB per image for web-optimized images
+                            totalStorageBytes += 200 * 1024; // 200KB per image
+                        });
+                    }
+                });
+                
+                // Convert to appropriate unit
+                if (totalStorageBytes < 1024) {
+                    return `${totalStorageBytes.toFixed(0)} B`;
+                } else if (totalStorageBytes < 1024 * 1024) {
+                    return `${(totalStorageBytes / 1024).toFixed(1)} KB`;
+                } else {
+                    return `${(totalStorageBytes / (1024 * 1024)).toFixed(2)} MB`;
+                }
+            } catch (error) {
+                console.error('Error calculating storage usage:', error);
+                return '0 B';
+            }
+        }
+        
+        function calculateQuotaStatus(documentCount, storageUsage) {
+            // Free tier limits:
+            // - 1GB storage
+            // - 50,000 reads/day
+            // - 20,000 writes/day
+            // - 20,000 deletes/day
+            
+            let storageBytes = 0;
+            
+            // Parse storage usage string to bytes
+            if (storageUsage.includes(' MB')) {
+                storageBytes = parseFloat(storageUsage.replace(' MB', '')) * 1024 * 1024;
+            } else if (storageUsage.includes(' KB')) {
+                storageBytes = parseFloat(storageUsage.replace(' KB', '')) * 1024;
+            } else if (storageUsage.includes(' B')) {
+                storageBytes = parseFloat(storageUsage.replace(' B', ''));
+            }
+            
+            const storageMB = storageBytes / (1024 * 1024);
+            const storagePercentage = (storageMB / 1024) * 100; // 1GB = 1024MB
+            
+            if (storagePercentage < 50) {
+                return { text: 'آمن', color: 'text-green-600', bg: 'bg-green-100' };
+            } else if (storagePercentage < 80) {
+                return { text: 'متوسط', color: 'text-yellow-600', bg: 'bg-yellow-100' };
+            } else {
+                return { text: 'حرج', color: 'text-red-600', bg: 'bg-red-100' };
+            }
+        }
+        
+        function updateUsageUI(documentCount, storageUsage, quotaStatus) {
+            // Update document count
+            const docCountElement = document.getElementById('document-count');
+            if (docCountElement) {
+                docCountElement.textContent = documentCount.toLocaleString('ar-EG');
+            }
+            
+            // Update storage usage
+            const storageElement = document.getElementById('storage-usage');
+            if (storageElement) {
+                storageElement.textContent = storageUsage;
+            }
+            
+            // Update quota status
+            const quotaElement = document.getElementById('quota-status');
+            if (quotaElement) {
+                quotaElement.textContent = quotaStatus.text;
+                quotaElement.className = `text-lg font-bold ${quotaStatus.color}`;
+            }
+            
+            // Update progress bar
+            let storageBytes = 0;
+            
+            // Parse storage usage string to bytes
+            if (storageUsage.includes(' MB')) {
+                storageBytes = parseFloat(storageUsage.replace(' MB', '')) * 1024 * 1024;
+            } else if (storageUsage.includes(' KB')) {
+                storageBytes = parseFloat(storageUsage.replace(' KB', '')) * 1024;
+            } else if (storageUsage.includes(' B')) {
+                storageBytes = parseFloat(storageUsage.replace(' B', ''));
+            }
+            
+            const storageMB = storageBytes / (1024 * 1024);
+            const usagePercentage = Math.min((storageMB / 1024) * 100, 100);
+            
+            const progressElement = document.getElementById('usage-progress');
+            const percentageElement = document.getElementById('usage-percentage');
+            
+            if (progressElement) {
+                progressElement.style.width = `${usagePercentage}%`;
+                
+                // Change color based on usage
+                if (usagePercentage < 50) {
+                    progressElement.className = 'bg-green-500 h-2 rounded-full transition-all duration-300';
+                } else if (usagePercentage < 80) {
+                    progressElement.className = 'bg-yellow-500 h-2 rounded-full transition-all duration-300';
+                } else {
+                    progressElement.className = 'bg-red-500 h-2 rounded-full transition-all duration-300';
+                }
+            }
+            
+            if (percentageElement) {
+                percentageElement.textContent = `${usagePercentage.toFixed(1)}%`;
+            }
+        }
+
+        // Get features from form
+        function getFeaturesFromForm() {
+            const features = [];
+            const featureDivs = document.querySelectorAll('#features-container > div');
+            
+            featureDivs.forEach(div => {
+                const iconSelect = div.querySelector('.feature-icon-select');
+                const textInput = div.querySelector('input[type="text"]');
+                
+                if (iconSelect && textInput && textInput.value.trim()) {
+                    features.push({
+                        icon: iconSelect.value,
+                        text: textInput.value.trim()
+                    });
+                }
+            });
+            
+            return features;
+        }
+
+        // Convert image to base64
+        function convertToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    resolve(reader.result);
+                };
+                reader.onerror = () => {
+                    reject(new Error('Failed to convert image to base64'));
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Handle image files
+        async function handleImageFiles(files) {
+            const imageFiles = files.filter(file => file.type.startsWith('image/'));
+            
+            if (uploadedImages.length + imageFiles.length > 6) {
+                showMessage('الحد الأقصى هو 6 صور فقط', 'error');
+                return;
+            }
+            
+            showUploadProgress(true);
+            let uploadedCount = 0;
+            
+            for (const file of imageFiles) {
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    showMessage(`الصورة ${file.name} أكبر من 5MB`, 'error');
+                    continue;
+                }
+                
+                try {
+                    updateProgressText(`جاري تحويل ${file.name}...`);
+                    const base64Image = await convertToBase64(file);
+                    uploadedImages.push(base64Image);
+                    displayImagePreview(base64Image);
+                    uploadedCount++;
+                    updateProgressBar((uploadedCount / imageFiles.length) * 100);
+                } catch (error) {
+                    console.error('Error converting image:', error);
+                    showMessage(`خطأ في تحويل الصورة ${file.name}: ${error.message}`, 'error');
+                }
+            }
+            
+            showUploadProgress(false);
+            if (uploadedCount > 0) {
+                showMessage(`تم رفع ${uploadedCount} صورة بنجاح`, 'success');
+            }
+        }
+
+
+
+
+
+        // Show/hide upload progress
+        function showUploadProgress(show) {
+            const progressDiv = document.getElementById('upload-progress');
+            if (show) {
+                progressDiv.classList.remove('hidden');
+            } else {
+                progressDiv.classList.add('hidden');
+                updateProgressBar(0);
+                updateProgressText('');
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar(percentage) {
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = percentage + '%';
+        }
+
+        // Update progress text
+        function updateProgressText(text) {
+            const progressText = document.getElementById('progress-text');
+            progressText.textContent = text;
+        }
+
+        // Upload image to Firebase Storage with CORS handling
+        async function uploadImage(file) {
+            try {
+                // Create a unique filename
+                const timestamp = Date.now();
+                const fileName = `${timestamp}_${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+                const storageRef = ref(storage, `products/${fileName}`);
+                
+                // Upload the file
+                const snapshot = await uploadBytes(storageRef, file);
+                
+                // Get the download URL
+                const downloadURL = await getDownloadURL(snapshot.ref);
+                
+                console.log('Image uploaded successfully:', downloadURL);
+                return downloadURL;
+                
+            } catch (error) {
+                console.error('Upload error:', error);
+                
+                // If CORS error, try alternative approach
+                if (error.code === 'storage/unauthorized' || error.message.includes('CORS')) {
+                    throw new Error('CORS error: Please check Firebase Storage rules or try uploading from a different domain');
+                }
+                
+                throw error;
+            }
+        }
+
+        // Display image preview
+        function displayImagePreview(imageUrl) {
+            const container = document.getElementById('image-preview-container');
+            const previewDiv = document.createElement('div');
+            previewDiv.className = 'relative';
+            previewDiv.innerHTML = `
+                <img src="${imageUrl}" alt="Preview" class="image-preview">
+                <button onclick="removeImage('${imageUrl}')" class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-700 transition-colors">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            `;
+            container.appendChild(previewDiv);
+            
+            if (uploadedImages.length > 1) {
+                showPhotoReorderingSection();
+                updateReorderableImages();
+            }
+        }
+
+        // Remove image
+        function removeImage(imageUrl) {
+            uploadedImages = uploadedImages.filter(url => url !== imageUrl);
+            updateImagePreviews();
+            
+            // Hide reordering section if less than 2 images
+            if (uploadedImages.length < 2) {
+                hidePhotoReorderingSection();
+            }
+        }
+
+        // Update image previews
+        function updateImagePreviews() {
+            const container = document.getElementById('image-preview-container');
+            container.innerHTML = '';
+            uploadedImages.forEach(url => displayImagePreview(url));
+            
+            if (uploadedImages.length > 1) {
+                showPhotoReorderingSection();
+                updateReorderableImages();
+            } else {
+                hidePhotoReorderingSection();
+            }
+        }
+        
+        // Photo Reordering Functions
+        function showPhotoReorderingSection() {
+            const section = document.getElementById('photo-reordering-section');
+            if (section) {
+                section.classList.remove('hidden');
+            }
+        }
+        
+        function hidePhotoReorderingSection() {
+            const section = document.getElementById('photo-reordering-section');
+            if (section) {
+                section.classList.add('hidden');
+            }
+        }
+        
+        function updateReorderableImages() {
+            const container = document.getElementById('reorderable-images');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            uploadedImages.forEach((imageUrl, index) => {
+                const imageDiv = document.createElement('div');
+                imageDiv.className = 'reorderable-image relative group cursor-move';
+                imageDiv.draggable = true;
+                imageDiv.dataset.index = index;
+                imageDiv.dataset.image = imageUrl;
+                
+                imageDiv.innerHTML = `
+                    <img src="${imageUrl}" alt="Reorderable Image" class="w-full h-20 object-cover rounded-lg">
+                    <div class="order-number">${index + 1}</div>
+                    <div class="drag-handle">
+                        <i class="fas fa-grip-vertical text-xs"></i>
+                    </div>
+                `;
+                
+                // Add drag and drop event listeners
+                imageDiv.addEventListener('dragstart', handleImageDragStart);
+                imageDiv.addEventListener('dragover', handleImageDragOver);
+                imageDiv.addEventListener('drop', handleImageDrop);
+                imageDiv.addEventListener('dragend', handleImageDragEnd);
+                
+                container.appendChild(imageDiv);
+            });
+        }
+        
+        // Drag and Drop Event Handlers
+        function handleImageDragStart(e) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/html', e.target.outerHTML);
+            e.target.classList.add('dragging');
+        }
+        
+        function handleImageDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            
+            const dropTarget = e.target.closest('.reorderable-image');
+            if (dropTarget) {
+                dropTarget.classList.add('drag-over');
+            }
+        }
+        
+        function handleImageDrop(e) {
+            e.preventDefault();
+            
+            const draggedElement = document.querySelector('.dragging');
+            const dropTarget = e.target.closest('.reorderable-image');
+            
+            if (!draggedElement || !dropTarget || draggedElement === dropTarget) return;
+            
+            const draggedIndex = parseInt(draggedElement.dataset.index);
+            const dropIndex = parseInt(dropTarget.dataset.index);
+            
+            // Reorder the images array
+            const reorderedImages = [...uploadedImages];
+            const [draggedImage] = reorderedImages.splice(draggedIndex, 1);
+            reorderedImages.splice(dropIndex, 0, draggedImage);
+            
+            uploadedImages = reorderedImages;
+            
+            // Update both previews
+            updateImagePreviews();
+            updateReorderableImages();
+            
+            // Remove drag-over class from all images
+            document.querySelectorAll('.reorderable-image').forEach(img => {
+                img.classList.remove('drag-over');
+            });
+            
+            showMessage('تم إعادة ترتيب الصور بنجاح', 'success');
+        }
+        
+        function handleImageDragEnd(e) {
+            e.target.classList.remove('dragging');
+            
+            document.querySelectorAll('.reorderable-image').forEach(img => {
+                img.classList.remove('drag-over');
+            });
+        }
+        
+        // Save image order
+        function saveImageOrder() {
+            showMessage('تم حفظ ترتيب الصور', 'success');
+        }
+        
+        // Reset image order to original
+        function resetImageOrder() {
+            if (confirm('هل أنت متأكد من إعادة تعيين ترتيب الصور؟')) {
+                updateImagePreviews();
+                showMessage('تم إعادة تعيين ترتيب الصور', 'success');
+            }
+        }
+        
+        // Helper functions for reorder status
+        function showReorderStatus(message) {
+            const statusBar = document.getElementById('reorder-status');
+            if (statusBar) {
+                statusBar.querySelector('span').textContent = message;
+                statusBar.classList.remove('hidden');
+            }
+        }
+        
+        function hideReorderStatus() {
+            const statusBar = document.getElementById('reorder-status');
+            if (statusBar) {
+                statusBar.classList.add('hidden');
+            }
+        }
+        
+        // Image preview functionality
+        function previewImage(imageUrl, imageNumber) {
+            // Create a modal to show the full image
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="relative max-w-4xl max-h-full">
+                    <img src="${imageUrl}" alt="Image ${imageNumber}" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+                    <div class="absolute top-4 right-4 bg-white/90 dark:bg-gray-800/90 text-gray-900 dark:text-white px-3 py-2 rounded-lg font-medium">
+                        الصورة ${imageNumber}
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="absolute top-4 left-4 bg-white/90 dark:bg-gray-800/90 text-gray-900 dark:text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-white dark:hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            // Close on background click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+            
+            // Close on Escape key
+            document.addEventListener('keydown', function closeOnEscape(e) {
+                if (e.key === 'Escape') {
+                    modal.remove();
+                    document.removeEventListener('keydown', closeOnEscape);
+                }
+            });
+            
+            document.body.appendChild(modal);
+        }
+
+        // Add feature field
+        function addFeature() {
+            const container = document.getElementById('features-container');
+            const featureDiv = document.createElement('div');
+            featureDiv.className = 'flex items-center space-x-3';
+            featureDiv.innerHTML = `
+                <div class="flex-shrink-0">
+                    <select class="feature-icon-select px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-sm">
+                        <option value="fas fa-microchip">CPU</option>
+                        <option value="fas fa-memory">RAM</option>
+                        <option value="fas fa-hdd">Storage</option>
+                        <option value="fas fa-camera">Camera</option>
+                        <option value="fas fa-battery-full">Battery</option>
+                        <option value="fas fa-mobile-alt">Screen</option>
+                        <option value="fas fa-wifi">WiFi</option>
+                        <option value="fas fa-bluetooth-b">Bluetooth</option>
+                        <option value="fas fa-fingerprint">Fingerprint</option>
+                        <option value="fas fa-shield-alt">Security</option>
+                        <option value="fas fa-tachometer-alt">Performance</option>
+                        <option value="fas fa-palette">Design</option>
+                        <option value="fas fa-star">Quality</option>
+                        <option value="fas fa-cog">Other</option>
+                    </select>
+                </div>
+                <div class="flex-1">
+                    <input type="text" placeholder="اكتب الميزة هنا..." class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                </div>
+                <button type="button" onclick="removeFeature(this)" class="px-3 py-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            container.appendChild(featureDiv);
+        }
+        
+        // Remove feature field
+        function removeFeature(button) {
+            button.parentElement.remove();
+        }
+        
+        // Add specification field
+        function addSpecification() {
+            const container = document.getElementById('specifications-container');
+            const specDiv = document.createElement('div');
+            specDiv.className = 'flex space-x-3';
+            specDiv.innerHTML = `
+                <input type="text" placeholder="اسم المواصفة" class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                <input type="text" placeholder="القيمة" class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                <button type="button" onclick="removeSpecification(this)" class="px-3 py-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            container.appendChild(specDiv);
+        }
+        
+        // Remove specification field
+        function removeSpecification(button) {
+            button.parentElement.remove();
+        }
+        
+        // Handle form submission
+        document.getElementById('add-product-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const isEditing = this.dataset.editProductId;
+            
+            // Get category value
+            let category = formData.get('category');
+            if (!category) {
+                const categorySelect = document.getElementById('category-select');
+                const customCategory = document.getElementById('custom-category');
+                
+                if (categorySelect.value === 'custom' && customCategory.value) {
+                    category = customCategory.value;
+                } else {
+                    category = categorySelect.value;
+                }
+            }
+            
+            const productData = {
+                title: formData.get('title'),
+                price: parseFloat(formData.get('price')),
+                category: category,
+                vendor: formData.get('vendor') || 'DH Electronics',
+                description: formData.get('description'),
+                images: uploadedImages,
+                features: getFeaturesFromForm(),
+                specifications: [],
+                available: formData.get('available') === 'on',
+                featured: formData.get('featured') === 'on',
+                // Inventory Management
+                stockQuantity: parseInt(formData.get('stockQuantity')) || 0,
+                stockStatus: formData.get('stockStatus') || 'in_stock',
+                lowStockThreshold: parseInt(formData.get('lowStockThreshold')) || 5,
+                lastStockUpdate: new Date().toISOString(),
+                updatedAt: new Date()
+            };
+            
+            // Get specifications
+            const specInputs = document.querySelectorAll('#specifications-container input');
+            for (let i = 0; i < specInputs.length; i += 2) {
+                if (specInputs[i].value && specInputs[i + 1].value) {
+                    productData.specifications.push({
+                        name: specInputs[i].value,
+                        value: specInputs[i + 1].value
+                    });
+                }
+            }
+            
+            try {
+                if (isEditing) {
+                    // Update existing product
+                    await window.firebaseProducts.updateProduct(isEditing, productData);
+                    showMessage('تم تحديث المنتج بنجاح', 'success');
+                } else {
+                    // Add new product
+                    productData.createdAt = new Date();
+                    await window.firebaseProducts.addProduct(productData);
+                    showMessage('تم إضافة المنتج بنجاح', 'success');
+                }
+                
+                // Reset form
+                this.reset();
+                uploadedImages = [];
+                updateImagePreviews();
+                
+                // Reset inventory fields to defaults
+                this.querySelector('input[name="stockQuantity"]').value = 1;
+                this.querySelector('select[name="stockStatus"]').value = 'in_stock';
+                this.querySelector('input[name="lowStockThreshold"]').value = 5;
+                
+                // Hide stock status display
+                document.getElementById('stock-status-display').classList.add('hidden');
+                
+                delete this.dataset.editProductId;
+                
+                // Reset submit button
+                const submitBtn = this.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-save mr-2"></i>حفظ المنتج';
+                
+                // Reset category
+                const categorySelect = document.getElementById('category-select');
+                const customCategory = document.getElementById('custom-category');
+                categorySelect.value = '';
+                customCategory.classList.add('hidden');
+                customCategory.required = false;
+                
+                loadProducts();
+                updateStats();
+                
+            } catch (error) {
+                console.error('Error saving product:', error);
+                showMessage(`خطأ في ${isEditing ? 'تحديث' : 'إضافة'} المنتج`, 'error');
+            }
+        });
+
+        // Edit product
+        async function editProduct(productId) {
+            try {
+                const product = await window.firebaseProducts.getProductById(productId);
+                if (!product) {
+                    showMessage('المنتج غير موجود', 'error');
+                    return;
+                }
+                
+                // Switch to add product tab
+                switchTab('add-product');
+                
+                // Fill the form with product data
+                fillProductForm(product);
+                
+                showMessage('تم تحميل بيانات المنتج للتعديل', 'success');
+                
+            } catch (error) {
+                console.error('Error loading product for edit:', error);
+                showMessage('خطأ في تحميل بيانات المنتج', 'error');
+            }
+        }
+
+        // Fill product form with data
+        function fillProductForm(product) {
+            const form = document.getElementById('add-product-form');
+            
+            // Basic information
+            form.querySelector('input[name="title"]').value = product.title || '';
+            form.querySelector('input[name="price"]').value = product.price || '';
+            form.querySelector('input[name="vendor"]').value = product.vendor || '';
+            form.querySelector('textarea[name="description"]').value = product.description || '';
+            // Features
+            const featuresContainer = document.getElementById('features-container');
+            featuresContainer.innerHTML = '';
+            
+            if (product.features && product.features.length > 0) {
+                product.features.forEach(feature => {
+                    const featureDiv = document.createElement('div');
+                    featureDiv.className = 'flex items-center space-x-3';
+                    
+                    // Handle both old format (string array) and new format (object array)
+                    if (typeof feature === 'string') {
+                        featureDiv.innerHTML = `
+                            <div class="flex-shrink-0">
+                                <select class="feature-icon-select px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-sm">
+                                    <option value="fas fa-star">Quality</option>
+                                    <option value="fas fa-microchip">CPU</option>
+                                    <option value="fas fa-memory">RAM</option>
+                                    <option value="fas fa-hdd">Storage</option>
+                                    <option value="fas fa-camera">Camera</option>
+                                    <option value="fas fa-battery-full">Battery</option>
+                                    <option value="fas fa-mobile-alt">Screen</option>
+                                    <option value="fas fa-wifi">WiFi</option>
+                                    <option value="fas fa-bluetooth-b">Bluetooth</option>
+                                    <option value="fas fa-fingerprint">Fingerprint</option>
+                                    <option value="fas fa-shield-alt">Security</option>
+                                    <option value="fas fa-tachometer-alt">Performance</option>
+                                    <option value="fas fa-palette">Design</option>
+                                    <option value="fas fa-cog">Other</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <input type="text" value="${feature}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                            </div>
+                            <button type="button" onclick="removeFeature(this)" class="px-3 py-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        `;
+                    } else {
+                        // New format with icon and text
+                        featureDiv.innerHTML = `
+                            <div class="flex-shrink-0">
+                                <select class="feature-icon-select px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white text-sm">
+                                    <option value="fas fa-microchip" ${feature.icon === 'fas fa-microchip' ? 'selected' : ''}>CPU</option>
+                                    <option value="fas fa-memory" ${feature.icon === 'fas fa-memory' ? 'selected' : ''}>RAM</option>
+                                    <option value="fas fa-hdd" ${feature.icon === 'fas fa-hdd' ? 'selected' : ''}>Storage</option>
+                                    <option value="fas fa-camera" ${feature.icon === 'fas fa-camera' ? 'selected' : ''}>Camera</option>
+                                    <option value="fas fa-battery-full" ${feature.icon === 'fas fa-battery-full' ? 'selected' : ''}>Battery</option>
+                                    <option value="fas fa-mobile-alt" ${feature.icon === 'fas fa-mobile-alt' ? 'selected' : ''}>Screen</option>
+                                    <option value="fas fa-wifi" ${feature.icon === 'fas fa-wifi' ? 'selected' : ''}>WiFi</option>
+                                    <option value="fas fa-bluetooth-b" ${feature.icon === 'fas fa-bluetooth-b' ? 'selected' : ''}>Bluetooth</option>
+                                    <option value="fas fa-fingerprint" ${feature.icon === 'fas fa-fingerprint' ? 'selected' : ''}>Fingerprint</option>
+                                    <option value="fas fa-shield-alt" ${feature.icon === 'fas fa-shield-alt' ? 'selected' : ''}>Security</option>
+                                    <option value="fas fa-tachometer-alt" ${feature.icon === 'fas fa-tachometer-alt' ? 'selected' : ''}>Performance</option>
+                                    <option value="fas fa-palette" ${feature.icon === 'fas fa-palette' ? 'selected' : ''}>Design</option>
+                                    <option value="fas fa-star" ${feature.icon === 'fas fa-star' ? 'selected' : ''}>Quality</option>
+                                    <option value="fas fa-cog" ${feature.icon === 'fas fa-cog' ? 'selected' : ''}>Other</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <input type="text" value="${feature.text}" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                            </div>
+                            <button type="button" onclick="removeFeature(this)" class="px-3 py-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        `;
+                    }
+                    featuresContainer.appendChild(featureDiv);
+                });
+            } else {
+                // Add one empty feature field
+                addFeature();
+            }
+            
+            // Category
+            const categorySelect = document.getElementById('category-select');
+            const customCategory = document.getElementById('custom-category');
+            
+            if (product.category) {
+                // Check if category exists in dropdown
+                const existingOption = Array.from(categorySelect.options).find(option => option.value === product.category);
+                
+                if (existingOption) {
+                    categorySelect.value = product.category;
+                    customCategory.classList.add('hidden');
+                    customCategory.required = false;
+                } else {
+                    // Custom category
+                    categorySelect.value = 'custom';
+                    customCategory.classList.remove('hidden');
+                    customCategory.required = true;
+                    customCategory.value = product.category;
+                }
+            }
+            
+            // Images
+            uploadedImages = product.images || [];
+            updateImagePreviews();
+            
+            // Specifications
+            const specsContainer = document.getElementById('specifications-container');
+            specsContainer.innerHTML = '';
+            
+            if (product.specifications && product.specifications.length > 0) {
+                product.specifications.forEach(spec => {
+                    const specDiv = document.createElement('div');
+                    specDiv.className = 'flex space-x-3';
+                    specDiv.innerHTML = `
+                        <input type="text" placeholder="اسم المواصفة" value="${spec.name}" class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                        <input type="text" placeholder="القيمة" value="${spec.value}" class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                        <button type="button" onclick="removeSpecification(this)" class="px-3 py-2 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    specsContainer.appendChild(specDiv);
+                });
+            } else {
+                // Add one empty specification field
+                addSpecification();
+            }
+            
+            // Options
+            form.querySelector('input[name="available"]').checked = product.available !== false;
+            form.querySelector('input[name="featured"]').checked = product.featured === true;
+            
+            // Inventory fields
+            form.querySelector('input[name="stockQuantity"]').value = product.stockQuantity || 1;
+            form.querySelector('select[name="stockStatus"]').value = product.stockStatus || 'in_stock';
+            form.querySelector('input[name="lowStockThreshold"]').value = product.lowStockThreshold || 5;
+            
+            // Update stock status display
+            updateStockStatus();
+            
+            // Store product ID for update
+            form.dataset.editProductId = productId;
+            
+            // Change submit button text and show cancel button
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const cancelBtn = document.getElementById('cancel-edit');
+            submitBtn.innerHTML = '<i class="fas fa-save mr-2"></i>تحديث المنتج';
+            cancelBtn.classList.remove('hidden');
+        }
+
+        // Delete product
+        async function deleteProduct(productId) {
+            const product = currentProducts.find(p => p.id === productId);
+            const productName = product ? product.title : 'هذا المنتج';
+            
+            if (!confirm(`هل أنت متأكد من حذف "${productName}"؟\n\nهذا الإجراء لا يمكن التراجع عنه.`)) {
+                return;
+            }
+
+            try {
+                // Show loading state
+                const deleteBtn = document.querySelector(`[onclick="deleteProduct('${productId}')"]`);
+                if (deleteBtn) {
+                    deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    deleteBtn.disabled = true;
+                }
+
+                await window.firebaseProducts.deleteProduct(productId);
+                showMessage(`تم حذف "${productName}" بنجاح`, 'success');
+                loadProducts();
+                updateStats();
+                loadImages(); // Refresh images list
+            } catch (error) {
+                console.error('Error deleting product:', error);
+                showMessage(`خطأ في حذف "${productName}"`, 'error');
+                
+                // Reset button state
+                if (deleteBtn) {
+                    deleteBtn.innerHTML = '<i class="fas fa-trash"></i><span>حذف</span>';
+                    deleteBtn.disabled = false;
+                }
+            }
+        }
+
+        // Update statistics
+        async function updateStats() {
+            try {
+                const products = await window.firebaseProducts.getAllProducts();
+                const availableProducts = products.filter(p => p.available !== false);
+                const featuredProducts = products.filter(p => p.featured === true);
+                const totalImages = products.reduce((total, p) => total + (p.images ? p.images.length : 0), 0);
+                
+                document.getElementById('total-products').textContent = products.length;
+                document.getElementById('available-products').textContent = availableProducts.length;
+                document.getElementById('featured-products').textContent = featuredProducts.length;
+                document.getElementById('total-images').textContent = totalImages;
+            } catch (error) {
+                console.error('Error updating stats:', error);
+            }
+        }
+
+        // Show message
+        function showMessage(text, type = 'info') {
+            const container = document.getElementById('message-container');
+            const message = document.getElementById('message');
+            const messageText = document.getElementById('message-text');
+            const messageIcon = document.getElementById('message-icon');
+            
+            messageText.textContent = text;
+            
+            // Set icon and colors based on type
+            switch (type) {
+                case 'success':
+                    message.className = 'px-6 py-4 rounded-lg shadow-lg max-w-sm success-message';
+                    messageIcon.className = 'fas fa-check-circle mr-3';
+                    break;
+                case 'error':
+                    message.className = 'px-6 py-4 rounded-lg shadow-lg max-w-sm error-message';
+                    messageIcon.className = 'fas fa-exclamation-circle mr-3';
+                    break;
+                default:
+                    message.className = 'px-6 py-4 rounded-lg shadow-lg max-w-sm bg-blue-50 border border-blue-200 text-blue-800';
+                    messageIcon.className = 'fas fa-info-circle mr-3';
+            }
+            
+            container.classList.remove('hidden');
+            
+             setTimeout(() => {
+                container.classList.add('hidden');
+             }, 5000);
+         }
+
+
+
+        // Handle category selection
+        function handleCategoryChange() {
+            const categorySelect = document.getElementById('category-select');
+            const customCategory = document.getElementById('custom-category');
+            
+            if (categorySelect.value === 'custom') {
+                customCategory.classList.remove('hidden');
+                customCategory.required = true;
+                customCategory.focus();
+            } else {
+                customCategory.classList.add('hidden');
+                customCategory.required = false;
+                customCategory.value = '';
+                // Set the selected value to the hidden input
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'category';
+                hiddenInput.value = categorySelect.value;
+                customCategory.parentNode.appendChild(hiddenInput);
+            }
+        }
+
+        // Cancel edit function
+        function cancelEdit() {
+            const form = document.getElementById('add-product-form');
+            const cancelBtn = document.getElementById('cancel-edit');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            // Reset form
+            form.reset();
+            uploadedImages = [];
+            updateImagePreviews();
+            
+            // Reset inventory fields to defaults
+            form.querySelector('input[name="stockQuantity"]').value = 1;
+            form.querySelector('input[name="stockStatus"]').value = 'in_stock';
+            form.querySelector('input[name="lowStockThreshold"]').value = 5;
+            
+            // Hide stock status display
+            document.getElementById('stock-status-display').classList.add('hidden');
+            
+            delete form.dataset.editProductId;
+            
+            // Reset buttons
+            submitBtn.innerHTML = '<i class="fas fa-save mr-2"></i>حفظ المنتج';
+            cancelBtn.classList.add('hidden');
+            
+            // Reset category
+            const categorySelect = document.getElementById('category-select');
+            const customCategory = document.getElementById('custom-category');
+            categorySelect.value = '';
+            customCategory.classList.add('hidden');
+            customCategory.required = false;
+            
+            showMessage('تم إلغاء التعديل', 'info');
+        }
+
+        // Landing Pages Management
+        let currentLandingPages = [];
+
+        // Load landing pages
+        async function loadLandingPages() {
+            try {
+                // Check if Firebase is available
+                if (!db || !collection || !getDocs) {
+                    console.error('Firebase is not available');
+                    const container = document.getElementById('landing-pages-list');
+                    if (container) {
+                        container.innerHTML = `
+                            <div class="text-center py-8">
+                                <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                                <p class="text-red-600 dark:text-red-400">خطأ في الاتصال بقاعدة البيانات</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">يرجى التحقق من إعدادات Firebase</p>
+                            </div>
+                        `;
+                    }
+                    return;
+                }
+
+                const landingPagesRef = collection(db, 'landingPages');
+                const querySnapshot = await getDocs(landingPagesRef);
+                currentLandingPages = querySnapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+                displayLandingPages(currentLandingPages);
+            } catch (error) {
+                console.error('Error loading landing pages:', error);
+                const container = document.getElementById('landing-pages-list');
+                if (container) {
+                    // Check if it's a permissions error
+                    if (error.message.includes('permissions') || error.message.includes('Missing or insufficient permissions')) {
+                        container.innerHTML = `
+                            <div class="text-center py-8">
+                                <i class="fas fa-shield-alt text-4xl text-yellow-500 mb-4"></i>
+                                <p class="text-yellow-600 dark:text-yellow-400">مشكلة في صلاحيات قاعدة البيانات</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">يرجى تحديث قواعد Firestore في Firebase Console</p>
+                                <div class="mt-4 space-y-2">
+                                    <p class="text-xs text-gray-500">1. اذهب إلى Firebase Console</p>
+                                    <p class="text-xs text-gray-500">2. اختر مشروع testing-filed</p>
+                                    <p class="text-xs text-gray-500">3. اذهب إلى Firestore Database > Rules</p>
+                                    <p class="text-xs text-gray-500">4. أضف قاعدة للـ landingPages collection</p>
+                                </div>
+                                <button onclick="loadLandingPages()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fas fa-sync-alt mr-2"></i>
+                                    إعادة المحاولة
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        container.innerHTML = `
+                            <div class="text-center py-8">
+                                <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                                <p class="text-red-600 dark:text-red-400">خطأ في تحميل الصفحات</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">${error.message}</p>
+                            </div>
+                        `;
+                    }
+                }
+            }
+        }
+
+        // Display landing pages
+        function displayLandingPages(landingPages) {
+            const container = document.getElementById('landing-pages-list');
+            
+            if (landingPages.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-globe text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 dark:text-gray-400">لا توجد صفحات</p>
+                        <button onclick="createNewLandingPage()" class="mt-4 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>
+                            إنشاء صفحة جديدة
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = landingPages.map(page => `
+                <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 bg-white dark:bg-gray-800">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">${page.name}</h3>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">${page.slug}</span>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">${page.description || 'لا يوجد وصف'}</p>
+                            <div class="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
+                                <span class="flex items-center">
+                                    <i class="fas fa-box mr-1"></i>
+                                    ${page.products ? page.products.length : 0} منتج
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    ${new Date(page.createdAt?.toDate() || Date.now()).toLocaleDateString('ar-SA')}
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    ${page.updatedAt ? new Date(page.updatedAt.toDate()).toLocaleDateString('ar-SA') : 'لم يتم التحديث'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <a href="dynamic-landing-page.html?page=${page.slug}" target="_blank" class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center space-x-2">
+                                <i class="fas fa-eye"></i>
+                                <span>عرض</span>
+                            </a>
+                            <button onclick="openProductSelectionModal('${page.id}')" class="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2">
+                                <i class="fas fa-plus"></i>
+                                <span>منتجات</span>
+                            </button>
+                            <button onclick="editLandingPage('${page.id}')" class="px-3 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors flex items-center space-x-2">
+                                <i class="fas fa-edit"></i>
+                                <span>تعديل</span>
+                            </button>
+                            <button onclick="duplicateLandingPage('${page.id}')" class="px-3 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center space-x-2">
+                                <i class="fas fa-copy"></i>
+                                <span>نسخ</span>
+                            </button>
+                            <button onclick="deleteLandingPage('${page.id}')" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center space-x-2">
+                                <i class="fas fa-trash"></i>
+                                <span>حذف</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Create new landing page
+        function createNewLandingPage() {
+            const name = prompt('اسم الصفحة:');
+            if (!name) return;
+            
+            const description = prompt('وصف الصفحة (اختياري):');
+            let slug = name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+            
+            // Check if slug already exists
+            const existingPage = currentLandingPages.find(page => page.slug === slug);
+            if (existingPage) {
+                const counter = currentLandingPages.filter(page => page.slug.startsWith(slug)).length;
+                slug = `${slug}-${counter + 1}`;
+            }
+            
+            const landingPageData = {
+                name: name,
+                description: description,
+                slug: slug,
+                products: [],
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            };
+            
+            saveLandingPage(landingPageData);
+        }
+
+        // Duplicate landing page
+        async function duplicateLandingPage(pageId) {
+            try {
+                const pageDoc = await getDoc(doc(db, 'landingPages', pageId));
+                if (!pageDoc.exists()) {
+                    showMessage('الصفحة غير موجودة', 'error');
+                    return;
+                }
+                
+                const originalPage = pageDoc.data();
+                const newName = `${originalPage.name} (نسخة)`;
+                let newSlug = `${originalPage.slug}-copy`;
+                
+                // Check if slug already exists
+                const existingPage = currentLandingPages.find(page => page.slug === newSlug);
+                if (existingPage) {
+                    const counter = currentLandingPages.filter(page => page.slug.startsWith(newSlug)).length;
+                    newSlug = `${newSlug}-${counter + 1}`;
+                }
+                
+                const duplicatedPageData = {
+                    name: newName,
+                    description: originalPage.description,
+                    slug: newSlug,
+                    products: originalPage.products || [],
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                };
+                
+                await saveLandingPage(duplicatedPageData);
+                showMessage('تم نسخ الصفحة بنجاح', 'success');
+                
+            } catch (error) {
+                console.error('Error duplicating landing page:', error);
+                showMessage('خطأ في نسخ الصفحة', 'error');
+            }
+        }
+
+        // Save landing page
+        async function saveLandingPage(landingPageData, pageId = null) {
+            try {
+                if (pageId) {
+                    // Update existing page
+                    await setDoc(doc(db, 'landingPages', pageId), {
+                        ...landingPageData,
+                        updatedAt: serverTimestamp()
+                    });
+                    showMessage('تم تحديث الصفحة بنجاح', 'success');
+                } else {
+                    // Create new page
+                    await addDoc(collection(db, 'landingPages'), landingPageData);
+                    showMessage('تم إنشاء الصفحة بنجاح', 'success');
+                }
+                loadLandingPages();
+            } catch (error) {
+                console.error('Error saving landing page:', error);
+                showMessage('خطأ في حفظ الصفحة', 'error');
+            }
+        }
+
+        // Edit landing page
+        async function editLandingPage(pageId) {
+            try {
+                const pageDoc = await getDoc(doc(db, 'landingPages', pageId));
+                if (!pageDoc.exists()) {
+                    showMessage('الصفحة غير موجودة', 'error');
+                    return;
+                }
+                
+                const page = pageDoc.data();
+                const name = prompt('اسم الصفحة:', page.name);
+                if (!name) return;
+                
+                const description = prompt('وصف الصفحة:', page.description || '');
+                const slug = name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+                
+                const updatedData = {
+                    ...page,
+                    name: name,
+                    description: description,
+                    slug: slug
+                };
+                
+                await saveLandingPage(updatedData, pageId);
+                
+            } catch (error) {
+                console.error('Error editing landing page:', error);
+                showMessage('خطأ في تعديل الصفحة', 'error');
+            }
+        }
+
+        // Delete landing page
+        async function deleteLandingPage(pageId) {
+            if (!confirm('هل أنت متأكد من حذف هذه الصفحة؟')) {
+                return;
+            }
+
+            try {
+                await deleteDoc(doc(db, 'landingPages', pageId));
+                showMessage('تم حذف الصفحة بنجاح', 'success');
+                loadLandingPages();
+            } catch (error) {
+                console.error('Error deleting landing page:', error);
+                showMessage('خطأ في حذف الصفحة', 'error');
+            }
+        }
+
+        // Update current time
+        function updateCurrentTime() {
+            const timeElement = document.getElementById('current-time');
+            if (timeElement) {
+                const now = new Date();
+                // Use English locale to get English numerals
+                const timeString = now.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                });
+                timeElement.textContent = timeString;
+            }
+        }
+
+        // Convert Arabic numerals to English numerals
+        function convertArabicToEnglishNumerals() {
+            const arabicNumerals = {
+                '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+                '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+            };
+            
+            // Convert all text nodes
+            function convertTextNodes(node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    let text = node.textContent;
+                    for (let arabic in arabicNumerals) {
+                        text = text.replace(new RegExp(arabic, 'g'), arabicNumerals[arabic]);
+                    }
+                    if (text !== node.textContent) {
+                        node.textContent = text;
+                    }
+                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                    for (let child of node.childNodes) {
+                        convertTextNodes(child);
+                    }
+                }
+            }
+            
+            // Convert the entire document
+            convertTextNodes(document.body);
+            
+            // Also convert any dynamically added content
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeType === Node.ELEMENT_NODE) {
+                            convertTextNodes(node);
+                        }
+                    });
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+
+
+        // Filter products for selection
+        function filterProductsForSelection(searchTerm) {
+            const productCards = document.querySelectorAll('#product-selection-grid .border');
+            productCards.forEach(card => {
+                const title = card.querySelector('h4').textContent.toLowerCase();
+                const category = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || category.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Filter admin products
+        function filterAdminProducts() {
+            const searchTerm = document.getElementById('product-search-admin')?.value.toLowerCase() || '';
+            const categoryFilter = document.getElementById('category-filter')?.value || '';
+            
+            const filteredProducts = currentProducts.filter(product => {
+                const matchesSearch = product.title.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || product.category === categoryFilter;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            displayProducts(filteredProducts);
+        }
+
+        // Export functions globally
+        window.switchTab = switchTab;
+        window.addSpecification = addSpecification;
+        window.removeSpecification = removeSpecification;
+        window.removeImage = removeImage;
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+        window.handleCategoryChange = handleCategoryChange;
+        window.cancelEdit = cancelEdit;
+        window.addFeature = addFeature;
+        window.removeFeature = removeFeature;
+        window.createNewLandingPage = createNewLandingPage;
+        window.editLandingPage = editLandingPage;
+        window.deleteLandingPage = deleteLandingPage;
+        window.openProductSelectionModal = openProductSelectionModal;
+        window.closeProductSelectionModal = closeProductSelectionModal;
+        window.saveSelectedProducts = saveSelectedProducts;
+        window.toggleProductSelection = toggleProductSelection;
+        window.loadImages = loadImages;
+        window.refreshImages = refreshImages;
+        window.viewImage = viewImage;
+        window.deleteImage = deleteImage;
+        window.selectAllProducts = selectAllProducts;
+        window.bulkDeleteProducts = bulkDeleteProducts;
+        window.duplicateLandingPage = duplicateLandingPage;
+
+
+        // Image Management Functions
+        let allImages = [];
+
+        // Load images from all products
+        async function loadImages() {
+            try {
+                // Check if Firebase products service is available
+                if (!window.firebaseProducts) {
+                    console.error('Firebase products service is not available');
+                    const container = document.getElementById('images-list');
+                    if (container) {
+                        container.innerHTML = `
+                            <div class="col-span-full text-center py-8">
+                                <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                                <p class="text-red-600 dark:text-red-400">خطأ في الاتصال بخدمة المنتجات</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">يرجى التحقق من إعدادات Firebase</p>
+                            </div>
+                        `;
+                    }
+                    return;
+                }
+
+                const products = await window.firebaseProducts.getAllProducts();
+                allImages = [];
+                
+                products.forEach(product => {
+                    if (product.images && product.images.length > 0) {
+                        product.images.forEach((imageUrl, index) => {
+                            allImages.push({
+                                url: imageUrl,
+                                productId: product.id,
+                                productTitle: product.title,
+                                index: index
+                            });
+                        });
+                    }
+                });
+                
+                displayImages(allImages);
+            } catch (error) {
+                console.error('Error loading images:', error);
+                const container = document.getElementById('images-list');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="col-span-full text-center py-8">
+                            <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                            <p class="text-red-600 dark:text-red-400">خطأ في تحميل الصور</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">${error.message}</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Display images
+        function displayImages(images) {
+            const container = document.getElementById('images-list');
+            
+            if (images.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-images text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 dark:text-gray-400">لا توجد صور</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = images.map((image, index) => `
+                <div class="relative group">
+                    <img src="${image.url}" 
+                         alt="صورة من ${image.productTitle}" 
+                         class="w-full h-32 object-cover rounded-lg border border-gray-200 dark:border-gray-700">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 rounded-lg flex items-center justify-center">
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex space-x-2">
+                            <button onclick="viewImage('${image.url}', '${image.productTitle}')" class="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="deleteImage('${image.productId}', ${image.index})" class="bg-red-600 text-white p-2 rounded-full hover:bg-red-700 transition-colors">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <p class="text-sm text-gray-600 dark:text-gray-400 truncate">${image.productTitle}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // View image in full size
+        function viewImage(imageUrl, productTitle) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="relative max-w-4xl max-h-full">
+                    <img src="${imageUrl}" alt="${productTitle}" class="max-w-full max-h-full object-contain rounded-lg">
+                    <button onclick="this.parentElement.parentElement.remove()" class="absolute top-4 right-4 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded">
+                        <p class="text-sm">${productTitle}</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // Delete image from product
+        async function deleteImage(productId, imageIndex) {
+            if (!confirm('هل أنت متأكد من حذف هذه الصورة؟')) {
+                return;
+            }
+
+            try {
+                const product = await window.firebaseProducts.getProductById(productId);
+                if (!product) {
+                    showMessage('المنتج غير موجود', 'error');
+                    return;
+                }
+
+                const updatedImages = product.images.filter((_, index) => index !== imageIndex);
+                const updatedProduct = {
+                    ...product,
+                    images: updatedImages,
+                    updatedAt: new Date()
+                };
+
+                await window.firebaseProducts.updateProduct(productId, updatedProduct);
+                showMessage('تم حذف الصورة بنجاح', 'success');
+                loadImages();
+                loadProducts();
+                updateStats();
+            } catch (error) {
+                console.error('Error deleting image:', error);
+                showMessage('خطأ في حذف الصورة', 'error');
+            }
+        }
+
+        // Refresh images
+        function refreshImages() {
+            loadImages();
+        }
+
+        // Bulk Operations for Products
+        function selectAllProducts() {
+            const checkboxes = document.querySelectorAll('.product-checkbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = !allChecked;
+            });
+            
+            const selectAllBtn = document.querySelector('[onclick="selectAllProducts()"]');
+            if (selectAllBtn) {
+                selectAllBtn.innerHTML = allChecked ? 
+                    '<i class="fas fa-check-square mr-1"></i>تحديد الكل' : 
+                    '<i class="fas fa-square mr-1"></i>إلغاء التحديد';
+            }
+        }
+
+        // Bulk delete products
+        async function bulkDeleteProducts() {
+            const selectedCheckboxes = document.querySelectorAll('.product-checkbox:checked');
+            
+            if (selectedCheckboxes.length === 0) {
+                showMessage('يرجى تحديد المنتجات المراد حذفها', 'error');
+                return;
+            }
+            
+            const selectedProductIds = Array.from(selectedCheckboxes).map(cb => cb.id.replace('product-', ''));
+            const selectedProducts = currentProducts.filter(p => selectedProductIds.includes(p.id));
+            
+            const productNames = selectedProducts.map(p => p.title).join(', ');
+            
+            if (!confirm(`هل أنت متأكد من حذف ${selectedProducts.length} منتج؟\n\nالمنتجات المحددة:\n${productNames}\n\nهذا الإجراء لا يمكن التراجع عنه.`)) {
+                return;
+            }
+            
+            try {
+                const bulkDeleteBtn = document.querySelector('[onclick="bulkDeleteProducts()"]');
+                if (bulkDeleteBtn) {
+                    bulkDeleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>جاري الحذف...';
+                    bulkDeleteBtn.disabled = true;
+                }
+                
+                let deletedCount = 0;
+                let errorCount = 0;
+                
+                for (const productId of selectedProductIds) {
+                    try {
+                        await window.firebaseProducts.deleteProduct(productId);
+                        deletedCount++;
+                    } catch (error) {
+                        console.error(`Error deleting product ${productId}:`, error);
+                        errorCount++;
+                    }
+                }
+                
+                if (deletedCount > 0) {
+                    showMessage(`تم حذف ${deletedCount} منتج بنجاح${errorCount > 0 ? ` (${errorCount} فشل)` : ''}`, 'success');
+                    loadProducts();
+                    updateStats();
+                    loadImages();
+                } else {
+                    showMessage('فشل في حذف المنتجات المحددة', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Error in bulk delete:', error);
+                showMessage('خطأ في عملية الحذف الجماعي', 'error');
+            } finally {
+                const bulkDeleteBtn = document.querySelector('[onclick="bulkDeleteProducts()"]');
+                if (bulkDeleteBtn) {
+                    bulkDeleteBtn.innerHTML = '<i class="fas fa-trash mr-1"></i>حذف المحدد';
+                    bulkDeleteBtn.disabled = false;
+                }
+            }
+        }
+
+        // Product Selection Modal Functions
+        let currentEditingPageId = null;
+        let selectedProducts = [];
+
+        // Open product selection modal
+        function openProductSelectionModal(pageId) {
+            currentEditingPageId = pageId;
+            const modal = document.getElementById('product-selection-modal');
+            modal.classList.remove('hidden');
+            loadProductsForSelection();
+        }
+
+        // Close product selection modal
+        function closeProductSelectionModal() {
+            const modal = document.getElementById('product-selection-modal');
+            modal.classList.add('hidden');
+            currentEditingPageId = null;
+            selectedProducts = [];
+        }
+
+        // Load products for selection
+        async function loadProductsForSelection() {
+            try {
+                const products = await window.firebaseProducts.getAllProducts();
+                displayProductsForSelection(products);
+                
+                // Load currently selected products for this page
+                if (currentEditingPageId) {
+                    const pageDoc = await getDoc(doc(db, 'landingPages', currentEditingPageId));
+                    if (pageDoc.exists()) {
+                        const page = pageDoc.data();
+                        selectedProducts = page.products || [];
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading products for selection:', error);
+                showMessage('خطأ في تحميل المنتجات', 'error');
+            }
+        }
+
+        // Display products for selection
+        function displayProductsForSelection(products) {
+            const grid = document.getElementById('product-selection-grid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-box-open text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600 dark:text-gray-400">لا توجد منتجات</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = products.map(product => {
+                const isSelected = selectedProducts.includes(product.id);
+                return `
+                    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:shadow-lg transition-shadow ${isSelected ? 'ring-2 ring-blue-500 bg-blue-50 dark:bg-blue-900/20' : ''}">
+                        <div class="flex items-start space-x-3">
+                            <img src="${product.images && product.images.length > 0 ? product.images[0] : 'https://placehold.co/100x100?text=No+Image'}" 
+                                 alt="${product.title}" 
+                                 class="w-16 h-16 object-cover rounded-lg">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-900 dark:text-white mb-1">${product.title}</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">${product.category || 'غير محدد'}</p>
+                                <p class="text-lg font-bold text-blue-600 dark:text-blue-400">${window.firebaseProducts.formatPrice(product.price)}</p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <input type="checkbox" 
+                                       id="product-${product.id}" 
+                                       ${isSelected ? 'checked' : ''} 
+                                       onchange="toggleProductSelection('${product.id}')"
+                                       class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toggle product selection
+        function toggleProductSelection(productId) {
+            const index = selectedProducts.indexOf(productId);
+            if (index > -1) {
+                selectedProducts.splice(index, 1);
+            } else {
+                selectedProducts.push(productId);
+            }
+            
+            // Update visual feedback
+            const productCard = document.querySelector(`#product-${productId}`).closest('.border');
+            if (selectedProducts.includes(productId)) {
+                productCard.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50', 'dark:bg-blue-900/20');
+            } else {
+                productCard.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-50', 'dark:bg-blue-900/20');
+            }
+        }
+
+        // Save selected products
+        async function saveSelectedProducts() {
+            if (!currentEditingPageId) {
+                showMessage('خطأ: لم يتم تحديد الصفحة', 'error');
+                return;
+            }
+
+            try {
+                const pageDoc = await getDoc(doc(db, 'landingPages', currentEditingPageId));
+                if (!pageDoc.exists()) {
+                    showMessage('الصفحة غير موجودة', 'error');
+                    return;
+                }
+
+                const page = pageDoc.data();
+                const updatedData = {
+                    ...page,
+                    products: selectedProducts,
+                    updatedAt: serverTimestamp()
+                };
+
+                await setDoc(doc(db, 'landingPages', currentEditingPageId), updatedData);
+                showMessage('تم حفظ المنتجات المختارة بنجاح', 'success');
+                closeProductSelectionModal();
+                loadLandingPages();
+            } catch (error) {
+                console.error('Error saving selected products:', error);
+                showMessage('خطأ في حفظ المنتجات المختارة', 'error');
+            }
+        }
+
+        // Add product selection button to landing page display
+        function addProductSelectionButton(pageId) {
+            return `<button onclick="openProductSelectionModal('${pageId}')" class="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 transition-colors">
+                        <i class="fas fa-plus mr-1"></i>
+                        اختيار منتجات
+                    </button>`;
+                }
+
+        // Inventory Management Functions
+        function updateStockStatus() {
+            const stockQuantity = parseInt(document.querySelector('input[name="stockQuantity"]').value) || 0;
+            const lowStockThreshold = parseInt(document.querySelector('input[name="lowStockThreshold"]').value) || 5;
+            const stockStatusSelect = document.querySelector('select[name="stockStatus"]');
+            const statusDisplay = document.getElementById('stock-status-display');
+            
+            let status, icon, title, message, statusClass;
+            
+            if (stockQuantity === 0) {
+                status = 'out_of_stock';
+                icon = '🔴';
+                title = 'نفذ من المخزون';
+                message = 'المنتج غير متوفر حالياً';
+                statusClass = 'bg-red-500';
+            } else if (stockQuantity <= lowStockThreshold) {
+                status = 'low_stock';
+                icon = '🟡';
+                title = 'مخزون منخفض';
+                message = `المخزون المتبقي: ${stockQuantity} قطع`;
+                statusClass = 'bg-yellow-500';
+            } else {
+                status = 'in_stock';
+                icon = '🟢';
+                title = 'متوفر في المخزون';
+                message = `المخزون المتوفر: ${stockQuantity} قطع`;
+                statusClass = 'bg-green-500';
+            }
+            
+            // Update select value
+            stockStatusSelect.value = status;
+            
+            // Update status display
+            document.getElementById('stock-status-icon').className = `w-6 h-6 rounded-full ${statusClass}`;
+            document.getElementById('stock-status-icon').textContent = icon;
+            document.getElementById('stock-status-title').textContent = title;
+            document.getElementById('stock-status-message').textContent = message;
+            statusDisplay.classList.remove('hidden');
+        }
+
+        // Initialize inventory system when editing a product
+        function initializeInventoryFields(product) {
+            if (product) {
+                // Set inventory values
+                const form = document.getElementById('add-product-form');
+                form.querySelector('input[name="stockQuantity"]').value = product.stockQuantity || 1;
+                form.querySelector('select[name="stockStatus"]').value = product.stockStatus || 'in_stock';
+                form.querySelector('input[name="lowStockThreshold"]').value = product.lowStockThreshold || 5;
+                
+                // Update stock status display
+                updateStockStatus();
+            }
+        }
+
+        // Enhanced form submission with inventory
+        async function submitProductForm(formData) {
+            try {
+                // Get inventory data
+                const stockQuantity = parseInt(formData.get('stockQuantity')) || 0;
+                const stockStatus = formData.get('stockStatus');
+                const lowStockThreshold = parseInt(formData.get('lowStockThreshold')) || 5;
+                
+                // Validate inventory
+                if (stockQuantity < 0) {
+                    throw new Error('الكمية يجب أن تكون صفر أو أكثر');
+                }
+                
+                if (lowStockThreshold < 0) {
+                    throw new Error('حد التنبيه يجب أن يكون صفر أو أكثر');
+                }
+                
+                // Auto-update stock status based on quantity
+                let finalStockStatus = stockStatus;
+                if (stockQuantity === 0) {
+                    finalStockStatus = 'out_of_stock';
+                } else if (stockQuantity <= lowStockThreshold) {
+                    finalStockStatus = 'low_stock';
+                } else {
+                    finalStockStatus = 'in_stock';
+                }
+                
+                // Add inventory fields to form data
+                formData.set('stockQuantity', stockQuantity);
+                formData.set('stockStatus', finalStockStatus);
+                formData.set('lowStockThreshold', lowStockThreshold);
+                formData.set('lastStockUpdate', new Date().toISOString());
+                
+                return true;
+            } catch (error) {
+                showMessage(error.message, 'error');
+                return false;
+            }
+        }
+
+        // Setup inventory event listeners
+        function setupInventoryListeners() {
+            const stockQuantityInput = document.querySelector('input[name="stockQuantity"]');
+            const lowStockThresholdInput = document.querySelector('input[name="lowStockThreshold"]');
+            
+            if (stockQuantityInput) {
+                stockQuantityInput.addEventListener('input', updateStockStatus);
+            }
+            
+            if (lowStockThresholdInput) {
+                lowStockThresholdInput.addEventListener('input', updateStockStatus);
+            }
+        }
+
+        // Initialize inventory system
+        document.addEventListener('DOMContentLoaded', function() {
+            setupInventoryListeners();
+            // Set initial stock status
+            updateStockStatus();
+        });
+
+    </script>
+</body>
+</html>

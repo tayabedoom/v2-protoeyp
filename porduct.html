@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنتجات | DH Phone</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P2PWNTT3');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1118651196841746');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1118651196841746&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Critical CSS - Inline for faster loading -->
+    <style>
+        /* Critical styles for above-the-fold content */
+        html { scroll-behavior: smooth; }
+        
+        /* Essential animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in { animation: fadeInUp 0.6s ease-out; }
+        
+        /* Essential product card styles */
+        .product-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Essential category slider */
+        .category-slider {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .category-slider::-webkit-scrollbar {
+            display: none;
+        }
+        
+        #category-buttons {
+            display: flex;
+            gap: 12px;
+            padding: 0 4px;
+            min-width: max-content;
+            align-items: center;
+        }
+        
+        .category-btn {
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: max-content;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .category-btn:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+        
+        .category-btn.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Dark mode styles */
+        .dark .category-btn {
+            background: #1f2937;
+            border-color: #374151;
+            color: #d1d5db;
+        }
+        
+        .dark .category-btn:hover {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+        
+        .dark .category-btn.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        
+        /* Mobile responsive improvements */
+        @media (max-width: 768px) {
+            .category-slider {
+                padding-bottom: 12px;
+                margin: 0 -16px 20px -16px;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+            
+            #category-buttons {
+                gap: 8px;
+                padding: 0;
+            }
+            
+            .category-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+                min-width: auto;
+                flex-shrink: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .category-slider {
+                margin: 0 -12px 16px -12px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+            
+            #category-buttons {
+                gap: 6px;
+            }
+            
+            .category-btn {
+                padding: 8px 14px;
+                font-size: 12px;
+                border-radius: 20px;
+            }
+        }
+        
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .category-btn {
+                min-height: 44px;
+                min-width: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+        
+        /* Mobile hamburger menu */
+        .hamburger-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .hamburger-menu.open {
+            right: 0;
+        }
+        
+        .hamburger-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .hamburger-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Language toggle */
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1001;
+        }
+        
+        .language-dropdown.active {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .language-option:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .hamburger-menu {
+                width: 100%;
+            }
+        }
+        
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans transition-colors duration-300">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P2PWNTT3"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">DH</span>
+                        </div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Phone</span>
+                    </a>
+                    </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">الرئيسية</a>
+                    <a href="porduct.html" class="text-blue-600 dark:text-blue-400 font-semibold px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/20">المنتجات</a>
+                    <a href="Contact.html" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">اتصل بنا</a>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="hamburger-btn" class="md:hidden w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center">
+                    <i class="fas fa-bars"></i>
+                </button>
+                </div>
+            </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="hamburger-overlay" class="hamburger-overlay"></div>
+    <div id="hamburger-menu" class="hamburger-menu">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-white text-xl font-bold">DH Phone</h3>
+                <button id="close-menu" class="text-white text-2xl">&times;</button>
+            </div>
+            
+            <nav class="mb-8">
+                <a href="index.html" class="block text-white py-3 border-b border-white/20">🏠 الرئيسية</a>
+                <a href="porduct.html" class="block text-white py-3 border-b border-white/20">📱 المنتجات</a>
+                <a href="Contact.html" class="block text-white py-3">📞 اتصل بنا</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Page Title -->
+        <section class="text-center mb-12 animate-fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 bg-clip-text text-transparent">
+                منتجاتنا في 
+                <br>
+                <span class="text-blue-400">DH Phone</span>
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                اكتشف مجموعتنا الحديثة من منتجات التكنولوجيا عالية الجودة مع ضمان الجودة وأفضل الأسعار
+            </p>
+        </section>
+
+        <!-- Search and Filters -->
+        <div class="mb-8">
+            <!-- Search Bar -->
+            <div class="mb-6">
+                <div class="relative max-w-md mx-auto">
+                    <input 
+                        type="text" 
+                        id="search-input"
+                        placeholder="البحث في المنتجات..." 
+                        class="w-full p-4 pr-12 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:text-white dark:placeholder-gray-400"
+                    >
+                    <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="category-slider">
+                <div id="category-buttons">
+                    <!-- Loading placeholders for categories -->
+                    <div class="category-btn skeleton h-10 w-20 rounded-full mr-3"></div>
+                    <div class="category-btn skeleton h-10 w-24 rounded-full mr-3"></div>
+                    <div class="category-btn skeleton h-10 w-20 rounded-full mr-3"></div>
+                    <div class="category-btn skeleton h-10 w-24 rounded-full mr-3"></div>
+                    <div class="category-btn skeleton h-10 w-20 rounded-full mr-3"></div>
+                    <div class="category-btn skeleton h-10 w-24 rounded-full mr-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Loading placeholders -->
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                <div class="h-48 skeleton"></div>
+                <div class="p-6">
+                    <div class="h-6 skeleton rounded mb-4"></div>
+                    <div class="h-4 skeleton rounded mb-6 w-3/4"></div>
+                    <div class="flex justify-between items-center">
+                        <div class="h-6 skeleton rounded w-1/3"></div>
+                        <div class="h-10 skeleton rounded w-1/3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-8 md:mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">🛍️ DH Phone</h3>
+                    <p class="text-sm md:text-base text-gray-300 mb-3 md:mb-4">Your trusted partner for all your phone needs. Quality products, excellent service, and unbeatable prices.</p>
+                    <div class="flex space-x-3 md:space-x-4">
+                        <!-- Facebook Icon -->
+                        <a href="https://www.facebook.com/profile.php?id=100058599200790" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="Facebook">
+                            <i class="fab fa-facebook-f fa-lg"></i>
+                        </a>
+                        <!-- Instagram Icon -->
+                        <a href="coming-soon.html" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="Instagram">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                        <!-- WhatsApp Icon -->
+                        <a href="https://api.whatsapp.com/message/UDDWXQWO7GXJC1?autoload=1&app_absent=0" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                        <!-- TikTok Icon -->
+                        <a href="https://www.tiktok.com/@dh.phone2?_t=ZM-8yC4GUv4nyy&_r=1" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors duration-300" aria-label="TikTok">
+                            <svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-.88-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-base md:text-lg font-semibold mb-3 md:mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-sm md:text-base text-gray-300 hover:text-white transition-colors duration-300">Home</a></li>
+                        <li><a href="porduct.html" class="text-sm md:text-base text-gray-300 hover:text-white transition-colors duration-300">Products</a></li>
+                        <li><a href="Contact.html" class="text-sm md:text-base text-gray-300 hover:text-white transition-colors duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-base md:text-lg font-semibold mb-3 md:mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-sm md:text-base text-gray-300">
+                        <p>📞 0559364881</p>
+                        <p>📍 <a href="https://www.google.com/maps/place/DH+phone/@35.531125,-0.190004,144m/data=!3m1!1e3!4m6!3m5!1s0xd7e3d9d8913e5e9:0x463fa5ab4ea63ab3!8m2!3d35.5311248!4d-0.1900038!16s%2Fg%2F11tnyjcw86?hl=en&entry=ttu&g_ep=EgoyMDI1MDcyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Our Location</a></p>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 mt-6 md:mt-8 pt-6 md:pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                                            <p class="text-xs md:text-sm text-gray-400 text-center md:text-left">
+                            © 2025 DH Phone. جميع الحقوق محفوظة.
+                        </p>
+                    <div class="flex items-center space-x-2 mt-3 md:mt-0">
+                        <span class="text-xs md:text-sm text-gray-400">صنع بـ</span>
+                        <svg class="w-3 h-3 md:w-4 md:h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="text-xs md:text-sm text-gray-400">بواسطة <a href="https://www.instagram.com/tayabe_doom_?igsh=c29raG8xMXA1cHV5" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 transition-colors duration-300">tayabedoom</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        let products = [];
+        let filteredProducts = [];
+        let currentCategory = 'All';
+        let searchQuery = '';
+
+        // Loading placeholders are already in HTML
+
+        // Test Firebase connection
+        async function testFirebaseConnection() {
+            try {
+                // Check if Firebase is initialized
+                if (!window.db) {
+                    console.warn('⚠️ Firebase not initialized');
+                    return false;
+                }
+                
+                // Check if Firebase products service is available
+                if (!window.firebaseProducts) {
+                    console.warn('⚠️ Firebase products service not loaded');
+                    return false;
+                }
+                
+                // Try to make a simple query to test connection
+                try {
+                    await window.firebaseProducts.getAllProducts(1);
+                    console.log('✅ Firebase connection test successful');
+                    return true;
+                } catch (queryError) {
+                    console.warn('⚠️ Firebase query test failed:', queryError);
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ Firebase connection test failed:', error);
+                return false;
+            }
+        }
+
+        // Load products from Firebase
+        async function loadFirebaseProducts() {
+            try {
+                showLoadingState();
+                
+                if (!window.firebaseProducts) {
+                    throw new Error('Firebase products service not available');
+                }
+
+                const firebaseProducts = await window.firebaseProducts.getAllProducts();
+                
+                if (firebaseProducts && firebaseProducts.length > 0) {
+                    // Transform Firebase products to match our display format
+                    products = firebaseProducts.map(product => window.firebaseProducts.transformProduct(product));
+                    filteredProducts = [...products];
+                    
+                    console.log(`✅ Loaded ${products.length} products from Firebase`);
+                    return true;
+                } else {
+                    console.warn('⚠️ No products found in Firebase');
+                    products = [];
+                    filteredProducts = [];
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ Error loading products from Firebase:', error);
+                products = [];
+                filteredProducts = [];
+                showErrorState(error);
+                return false;
+            } finally {
+                hideLoadingState();
+            }
+        }
+
+        // Initialize page with Firebase loading
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Initialize UI immediately
+            initializeCategories();
+            initializeSearch();
+            
+            // Test Firebase connection and load products
+            try {
+                const connectionOk = await testFirebaseConnection();
+                if (connectionOk) {
+                    const success = await loadFirebaseProducts();
+                    if (success) {
+                        displayProducts(products);
+                        updateCategories();
+                    } else {
+                        // Show fallback content if no products found
+                        displayFallbackContent();
+                        updateCategories();
+                    }
+                } else {
+                    console.error('❌ Firebase connection failed');
+                    showErrorState(new Error('Firebase connection failed'));
+                    updateCategories();
+                }
+            } catch (error) {
+                console.error('❌ Error during initialization:', error);
+                showErrorState(error);
+                updateCategories();
+            }
+        });
+
+        // Display fallback content when no products are available
+        function displayFallbackContent() {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-12">
+                    <div class="max-w-md mx-auto">
+                        <i class="fas fa-box-open text-6xl text-gray-400 mb-6"></i>
+                        <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">No Products Available</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">We're currently setting up our product catalog. Please check back soon!</p>
+                        <div class="space-y-4">
+                            <a href="test-firebase.html" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-tools ml-2"></i>
+                                Test Firebase Connection
+                            </a>
+                            <br>
+                            <a href="Contact.html" class="inline-block bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-phone ml-2"></i>
+                                Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Display products
+        function displayProducts(productsToShow) {
+            try {
+                const grid = document.getElementById('products-grid');
+                
+                if (!grid) {
+                    console.error('❌ Products grid element not found!');
+                    return;
+                }
+                
+                if (productsToShow.length === 0) {
+                    displayFallbackContent();
+                    return;
+                }
+
+                grid.innerHTML = productsToShow.map(product => `
+                <div class="product-card bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="relative">
+                        <img src="${product.images && product.images.length > 0 ? product.images[0] : 'https://placehold.co/400x300?text=Product'}" alt="${product.title}" class="w-full h-48 object-cover" loading="lazy" decoding="async">
+                        <div class="absolute top-2 right-2 bg-blue-600 text-white px-2 py-1 rounded-full text-xs">
+                            ${product.category || 'General'}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2 text-gray-900 dark:text-white">${product.title}</h3>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600 dark:text-blue-400">${window.firebaseProducts ? window.firebaseProducts.formatPrice(product.price) : `DZD ${product.price}`}</span>
+                            <button onclick="viewProduct('${product.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            } catch (error) {
+                console.error('❌ Error in displayProducts:', error);
+                const grid = document.getElementById('products-grid');
+                if (grid) {
+                    grid.innerHTML = `
+                        <div class="col-span-full text-center py-12">
+                            <div class="text-red-500">
+                                <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                                <p class="text-lg">Error loading products</p>
+                                <p class="text-sm">${error.message}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Update categories from Firebase products
+        function updateCategories() {
+            const categories = ['All', ...new Set(products.map(p => p.category).filter(Boolean))];
+            const container = document.getElementById('category-buttons');
+            
+            if (container) {
+            // Clear loading placeholders and populate with actual categories
+            container.innerHTML = categories.map(category => `
+                <button 
+                    onclick="filterByCategory('${category}')" 
+                    class="category-btn ${category === 'All' ? 'active' : ''}"
+                    data-category="${category}"
+                >
+                    ${category}
+                </button>
+            `).join('');
+            }
+        }
+
+        // Initialize categories (for initial setup)
+        function initializeCategories() {
+            updateCategories();
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            applyFilters();
+        }
+
+        // Initialize search
+        function initializeSearch() {
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase();
+                    applyFilters();
+            });
+            }
+        }
+
+        // Apply filters (renamed from filterProducts)
+        function applyFilters() {
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.title.toLowerCase().includes(searchQuery);
+                const matchesCategory = currentCategory === 'All' || product.category === currentCategory;
+                return matchesSearch && matchesCategory;
+            });
+            
+            displayProducts(filteredProducts);
+        }
+
+        // View product details
+        function viewProduct(productId) {
+            window.location.href = `product-in.html?id=${productId}`;
+        }
+
+        // Loading state functions
+        function showLoadingState() {
+            const grid = document.getElementById('products-grid');
+            if (grid) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                        <p class="text-gray-600 dark:text-gray-400">Loading products...</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">Please wait while we fetch the latest products</p>
+                    </div>
+                `;
+            }
+        }
+
+        function showErrorState(error) {
+            const grid = document.getElementById('products-grid');
+            if (grid) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <div class="max-w-md mx-auto">
+                            <i class="fas fa-exclamation-triangle text-6xl text-red-400 mb-6"></i>
+                            <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">Connection Error</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6">Unable to load products at the moment. Please try again later.</p>
+                            <div class="space-y-4">
+                                <button onclick="location.reload()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fas fa-redo ml-2"></i>
+                                    Retry
+                                </button>
+                                <br>
+                                <a href="test-firebase.html" class="inline-block bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                                    <i class="fas fa-tools ml-2"></i>
+                                    Test Connection
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function hideLoadingState() {
+            // Loading state is handled by displayProducts
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            // TODO: Implement cart functionality
+            console.log('Adding to cart:', productId);
+        }
+
+        // Export functions globally
+        window.filterByCategory = filterByCategory;
+        window.viewProduct = viewProduct;
+        window.addToCart = addToCart;
+
+        // Mobile menu functionality
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const hamburgerOverlay = document.getElementById('hamburger-overlay');
+        const closeMenu = document.getElementById('close-menu');
+        
+        function openMenu() {
+            hamburgerMenu.classList.add('open');
+            hamburgerOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMenuFunc() {
+            hamburgerMenu.classList.remove('open');
+            hamburgerOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenu.addEventListener('click', closeMenuFunc);
+        hamburgerOverlay.addEventListener('click', closeMenuFunc);
+        
+        // Improve mobile category slider scrolling
+        function initializeCategorySlider() {
+            const categorySlider = document.querySelector('.category-slider');
+            if (!categorySlider) return;
+            
+            // Add smooth scrolling for mobile
+            categorySlider.addEventListener('touchstart', function() {
+                this.style.scrollBehavior = 'auto';
+            });
+            
+            categorySlider.addEventListener('touchend', function() {
+                this.style.scrollBehavior = 'smooth';
+            });
+            
+            // Prevent default touch behavior that might interfere
+            categorySlider.addEventListener('touchmove', function(e) {
+                e.stopPropagation();
+            });
+        }
+        
+        // Initialize category slider improvements
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCategorySlider();
+            
+            // Initialize lazy loading for better performance
+            if ('IntersectionObserver' in window) {
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.dataset.src;
+                            img.classList.remove('lazy');
+                            observer.unobserve(img);
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('img[data-src]').forEach(img => {
+                    imageObserver.observe(img);
+                });
+            }
+        });
+        
+
+        
+        // Language toggle
+        const languageToggle = document.getElementById('language-toggle');
+        const languageDropdown = document.getElementById('language-dropdown');
+        const languageOptions = document.querySelectorAll('.language-option');
+        
+        languageToggle.addEventListener('click', () => {
+            languageDropdown.classList.toggle('active');
+        });
+        
+        languageOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const lang = option.dataset.lang;
+                const langText = option.textContent.split(' ')[1];
+                languageToggle.querySelector('span').textContent = `🌐 ${langText}`;
+                languageDropdown.classList.remove('active');
+                localStorage.setItem('lang', lang);
+            });
+        });
+        
+
+        
+        // Desktop language toggle
+        const desktopLanguageToggle = document.getElementById('desktop-language-toggle');
+        const desktopLanguageDropdown = document.getElementById('desktop-language-dropdown');
+        const desktopLanguageText = document.getElementById('desktop-language-text');
+        const desktopLanguageOptions = document.querySelectorAll('#desktop-language-dropdown button');
+        
+        desktopLanguageToggle.addEventListener('click', () => {
+            desktopLanguageDropdown.classList.toggle('hidden');
+        });
+        
+        desktopLanguageOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const lang = option.dataset.lang;
+                const langText = option.textContent.split(' ')[1];
+                desktopLanguageText.textContent = `🌐 ${langText}`;
+                desktopLanguageDropdown.classList.add('hidden');
+                localStorage.setItem('lang', lang);
+            });
+        });
+        
+
+        
+        // Load saved language
+        const savedLang = localStorage.getItem('lang');
+        
+        if (savedLang) {
+            const option = document.querySelector(`[data-lang="${savedLang}"]`);
+            if (option) {
+                const langText = option.textContent.split(' ')[1];
+                languageToggle.querySelector('span').textContent = `🌐 ${langText}`;
+                desktopLanguageText.textContent = `🌐 ${langText}`;
+            }
+        }
+        
+
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!languageToggle.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.remove('active');
+            }
+            if (!desktopLanguageToggle.contains(e.target) && !desktopLanguageDropdown.contains(e.target)) {
+                desktopLanguageDropdown.classList.add('hidden');
+            }
+        });
+    </script>
+    
+    <!-- Google Tag Manager Configuration -->
+    <script src="gtm-config.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, serverTimestamp, getDocs, deleteDoc, query, where } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKB4phQCo436MX5wTX_HEoMbh1Y6JkrJY",
+            authDomain: "testing-filed.firebaseapp.com",
+            projectId: "testing-filed",
+            storageBucket: "testing-filed.firebasestorage.app",
+            messagingSenderId: "241462417456",
+            appId: "1:241462417456:web:6089931c1c75131c4535f5",
+            measurementId: "G-H27L480MKE"
+        };
+
+        let app, db;
+        
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            
+            // Make Firebase services available globally
+            window.db = db;
+            window.collection = collection;
+            window.doc = doc;
+            window.getDoc = getDoc;
+            window.setDoc = setDoc;
+            window.addDoc = addDoc;
+            window.serverTimestamp = serverTimestamp;
+            window.getDocs = getDocs;
+            window.deleteDoc = deleteDoc;
+            window.query = query;
+            window.where = where;
+            
+            console.log('Firebase initialized successfully');
+            
+        } catch (error) {
+            console.error('Error initializing Firebase:', error);
+        }
+    </script>
+    
+    <!-- Firebase Products Service -->
+    <script src="firebase-products.js"></script>
+    
+    <!-- Deferred Scripts for Performance -->
+    <script defer src="facebook-pixel.js"></script>
+</body>
+</html>
